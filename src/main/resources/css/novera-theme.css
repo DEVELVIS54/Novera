@@ -1,308 +1,351 @@
 /* ============================================================
-   Thème Novera — teal, cartes translucides façon verre
+   Thème Novera — charte « crème, encre et orange »
+   (même identité que develvis54.github.io/portfolio_final)
    Chargé par main.fxml en plus de styles.css.
+
+   Palette
+     crème (fond)      #F3EEE5      encre (texte, boutons)  #1A1612
+     papier (cartes)   #FBF8F2      encre douce             #3A322B
+     sable (bordures)  #E6DDCF      texte secondaire        #6B6259
+     sable foncé       #D9CDBA      texte discret           #9A8F83
+     orange (accent)   #E0582B      orange foncé            #C2461D
+     orange pâle       #F8E3D8      vert / rouge d'état     #2F8A57 / #C0392B
    ============================================================ */
 
 .app-root {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b4d7d5 0%, #aad1d4 45%, #bfcdea 100%);
+    -fx-background-color: #F3EEE5;
     -fx-font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
     -fx-font-size: 13px;
 }
 
-.app-root .label { -fx-text-fill: #1f4b4b; }
+.app-root .label { -fx-text-fill: #1A1612; }
 
-/* ---------- Surfaces en verre ---------- */
+/* ---------- Surfaces (papier) ---------- */
 .glass-card {
-    -fx-background-color: linear-gradient(to bottom, rgba(238,247,247,0.80), rgba(214,232,232,0.62));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 22;
     -fx-border-radius: 22;
-    -fx-border-color: rgba(255,255,255,0.80);
+    -fx-border-color: #E6DDCF;
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(30,92,98,0.20), 26, 0.05, 0, 10);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.07), 24, 0.05, 0, 8);
 }
 
 .glass-panel {
-    -fx-background-color: linear-gradient(to bottom, rgba(244,250,250,0.70), rgba(226,240,240,0.55));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 24;
     -fx-border-radius: 24;
-    -fx-border-color: rgba(255,255,255,0.85);
-    -fx-effect: dropshadow(gaussian, rgba(30,92,98,0.18), 28, 0.05, 0, 10);
+    -fx-border-color: #E6DDCF;
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.07), 26, 0.05, 0, 8);
 }
 
 /* ---------- Barre du haut ---------- */
 .topbar { -fx-padding: 16 26 6 26; }
 
-.brand-badge {
-    -fx-background-color: linear-gradient(to bottom right, #0d7a82, #19a3a1);
-    -fx-background-radius: 14;
-    -fx-min-width: 40; -fx-min-height: 40; -fx-pref-width: 40; -fx-pref-height: 40;
-    -fx-effect: dropshadow(gaussian, rgba(13,122,130,0.45), 14, 0.1, 0, 5);
-}
-.brand-badge .label { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
-.brand-name { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #123a3a; }
-.brand-sub  { -fx-font-size: 11px; -fx-text-fill: #4f7a7a; }
+.brand-logo { -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.10), 8, 0.05, 0, 2); }
+.brand-name { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
+.brand-sub  { -fx-font-size: 10px; -fx-text-fill: #6B6259; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
 
 .search-pill {
-    -fx-background-color: rgba(255,255,255,0.55);
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 20; -fx-border-radius: 20;
-    -fx-border-color: rgba(255,255,255,0.9);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 9 10 9 16;
     -fx-min-width: 380;
     -fx-cursor: hand;
 }
-.search-pill:hover { -fx-background-color: rgba(255,255,255,0.78); }
-.search-pill .label { -fx-text-fill: #5a8080; }
+.search-pill:hover { -fx-background-color: white; -fx-border-color: #D9CDBA; }
+.search-pill .label { -fx-text-fill: #6B6259; }
 .keycap {
-    -fx-background-color: rgba(255,255,255,0.8);
+    -fx-background-color: #F3EEE5;
     -fx-background-radius: 8; -fx-border-radius: 8;
-    -fx-border-color: rgba(31,75,75,0.15);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 2 8 2 8;
     -fx-font-size: 10px;
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
 }
 
 .sync-chip {
-    -fx-background-color: rgba(255,255,255,0.5);
-    -fx-background-radius: 16; -fx-padding: 7 14 7 12;
+    -fx-background-color: #FBF8F2;
+    -fx-background-radius: 16; -fx-border-radius: 16;
+    -fx-border-color: #E6DDCF;
+    -fx-padding: 7 14 7 12;
 }
-.sync-chip .label { -fx-font-size: 12px; -fx-text-fill: #2f5f5f; }
+.sync-chip .label { -fx-font-size: 12px; -fx-text-fill: #3A322B; }
 
 .user-chip {
-    -fx-background-color: rgba(255,255,255,0.5);
-    -fx-background-radius: 22; -fx-padding: 4 14 4 4;
+    -fx-background-color: #FBF8F2;
+    -fx-background-radius: 22; -fx-border-radius: 22;
+    -fx-border-color: #E6DDCF;
+    -fx-padding: 4 14 4 4;
     -fx-cursor: hand;
 }
-.user-chip:hover { -fx-background-color: rgba(255,255,255,0.78); }
+.user-chip:hover { -fx-background-color: white; }
 .avatar {
-    -fx-background-color: linear-gradient(to bottom right, #5a8f9b, #9a8fe0);
+    -fx-background-color: #1A1612;
     -fx-background-radius: 20;
     -fx-min-width: 34; -fx-min-height: 34; -fx-pref-width: 34; -fx-pref-height: 34;
 }
-.avatar .label { -fx-text-fill: white; -fx-font-weight: bold; }
-.user-name { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #123a3a; }
-.user-role { -fx-font-size: 10px; -fx-text-fill: #5a8080; }
+.app-root .avatar .label { -fx-text-fill: #F3EEE5; -fx-font-weight: bold; }
+.user-name { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
+.user-role { -fx-font-size: 10px; -fx-text-fill: #6B6259; }
 
 /* ---------- Tableau de bord ---------- */
-.dash-welcome { -fx-font-size: 14px; -fx-text-fill: #14898b; }
-.dash-welcome-soft { -fx-font-size: 12px; -fx-text-fill: #5f8585; }
-.dash-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0f3534; }
+.dash-welcome { -fx-font-size: 12px; -fx-text-fill: #E0582B; -fx-font-family: "Consolas", "Cascadia Mono", monospace; -fx-font-weight: bold; }
+.dash-welcome-soft { -fx-font-size: 12px; -fx-text-fill: #6B6259; }
+.dash-title { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
 
-.card-title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2b5555; }
-.card-link  { -fx-font-size: 11px; -fx-text-fill: #12868a; -fx-cursor: hand; -fx-underline: false; }
-.card-link:hover { -fx-text-fill: #0b5f63; -fx-underline: true; }
-.muted      { -fx-font-size: 10px; -fx-text-fill: #6a8c8c; }
-.muted-cap  { -fx-font-size: 9px; -fx-text-fill: #6a8c8c; -fx-font-weight: bold; }
-.stat-value { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #123a3a; }
-.stat-unit  { -fx-font-size: 14px; -fx-text-fill: #2f5f5f; }
-.row-text   { -fx-font-size: 13px; -fx-text-fill: #1f4b4b; }
-.row-strong { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0f3534; }
+.card-title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
+.card-link  { -fx-font-size: 11px; -fx-text-fill: #E0582B; -fx-cursor: hand; -fx-underline: false; }
+.card-link:hover { -fx-text-fill: #C2461D; -fx-underline: true; }
+.muted      { -fx-font-size: 10px; -fx-text-fill: #6B6259; }
+.muted-cap  { -fx-font-size: 9px; -fx-text-fill: #9A8F83; -fx-font-weight: bold; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
+.stat-value { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
+.stat-unit  { -fx-font-size: 14px; -fx-text-fill: #6B6259; }
+.row-text   { -fx-font-size: 13px; -fx-text-fill: #3A322B; }
+.row-strong { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
 
-.row-line { -fx-border-color: transparent transparent rgba(31,75,75,0.12) transparent; -fx-border-width: 0 0 1 0; }
+.row-line { -fx-border-color: transparent transparent #EDE6DA transparent; -fx-border-width: 0 0 1 0; }
 
 .stat-box {
-    -fx-background-color: rgba(255,255,255,0.28);
+    -fx-background-color: #F3EEE5;
     -fx-background-radius: 14; -fx-border-radius: 14;
-    -fx-border-color: rgba(255,255,255,0.8);
+    -fx-border-color: #E6DDCF;
 }
 
 .todo-row {
-    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-background-color: #F6F1E8;
     -fx-background-radius: 14;
     -fx-padding: 7 12 7 8;
     -fx-cursor: hand;
 }
-.todo-row:hover { -fx-background-color: rgba(255,255,255,0.7); }
-.todo-go { -fx-text-fill: #12868a; -fx-font-size: 16px; -fx-font-weight: bold; }
+.todo-row:hover { -fx-background-color: #F8E3D8; }
+.todo-go { -fx-text-fill: #E0582B; -fx-font-size: 16px; -fx-font-weight: bold; }
 
+/* Pastilles d'icônes : déclinaisons chaudes de la charte */
 .chip { -fx-background-radius: 12; -fx-min-width: 36; -fx-min-height: 36; -fx-pref-width: 36; -fx-pref-height: 36; }
 .chip .icone { -fx-background-color: white; }
-.chip-violet { -fx-background-color: linear-gradient(to bottom right, #9d8cff, #cfc4ff); }
-.chip-pink   { -fx-background-color: linear-gradient(to bottom right, #f26fd2, #ffc1ec); }
-.chip-orange { -fx-background-color: linear-gradient(to bottom right, #ffab5e, #ffe08a); }
-.chip-teal   { -fx-background-color: linear-gradient(to bottom right, #4cc3cb, #b0eaee); }
-.chip-blue   { -fx-background-color: linear-gradient(to bottom right, #6aa6f2, #c0dcff); }
-.chip-green  { -fx-background-color: linear-gradient(to bottom right, #46c28f, #bdf0d8); }
+.chip-orange { -fx-background-color: #E0582B; }
+.chip-violet { -fx-background-color: #1A1612; }
+.chip-pink   { -fx-background-color: #B5543A; }
+.chip-teal   { -fx-background-color: #6E7F63; }
+.chip-blue   { -fx-background-color: #4F5D6B; }
+.chip-green  { -fx-background-color: #2F8A57; }
 
 .rank-badge {
     -fx-background-radius: 16;
     -fx-min-width: 28; -fx-min-height: 28; -fx-pref-width: 28; -fx-pref-height: 28;
-    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,0.95), rgba(210,232,232,0.9));
-    -fx-border-color: rgba(255,255,255,0.9); -fx-border-radius: 16;
+    -fx-background-color: #F3EEE5;
+    -fx-border-color: #E6DDCF; -fx-border-radius: 16;
 }
-.rank-badge .label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #12868a; }
+.rank-badge .label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #E0582B; }
 
-.bar-track { -fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; }
-.seg-actifs  { -fx-background-color: linear-gradient(to right, #0e7f86, #17a39f); }
-.seg-attente { -fx-background-color: #f4b860; }
-.seg-sortis  { -fx-background-color: #9a92ea; }
-.seg-partis  { -fx-background-color: #f27a86; }
+.bar-track { -fx-background-color: #EDE6DA; -fx-background-radius: 6; }
+.seg-actifs  { -fx-background-color: #1A1612; }
+.seg-attente { -fx-background-color: #E0582B; }
+.seg-sortis  { -fx-background-color: #B8AC9B; }
+.seg-partis  { -fx-background-color: #C0392B; }
 
 .banner-card {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0a6c76 0%, #11888c 55%, #1aa5a2 100%);
+    -fx-background-color: #1A1612;
     -fx-background-radius: 22;
-    -fx-effect: dropshadow(gaussian, rgba(8,92,100,0.35), 26, 0.05, 0, 12);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.25), 24, 0.05, 0, 10);
 }
-.app-root .banner-kicker { -fx-font-size: 10px; -fx-text-fill: rgba(255,255,255,0.85); -fx-font-weight: bold; }
-.app-root .banner-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; }
+.app-root .banner-kicker { -fx-font-size: 10px; -fx-text-fill: #E0582B; -fx-font-weight: bold; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
+.app-root .banner-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #F3EEE5; }
 .btn-white {
-    -fx-background-color: white; -fx-background-radius: 16;
-    -fx-text-fill: #0b6a72; -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-background-color: #E0582B; -fx-background-radius: 16;
+    -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;
     -fx-padding: 8 16 8 16; -fx-cursor: hand;
 }
-.btn-white:hover { -fx-background-color: #e8fafa; }
+.btn-white:hover { -fx-background-color: #C2461D; }
 
 /* ---------- Dock (menu flottant) ---------- */
 .dock {
-    -fx-background-color: linear-gradient(to bottom, rgba(247,252,252,0.82), rgba(222,238,238,0.66));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 30; -fx-border-radius: 30;
-    -fx-border-color: rgba(255,255,255,0.9);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 10 18 8 18;
-    -fx-effect: dropshadow(gaussian, rgba(24,84,92,0.30), 30, 0.05, 0, 12);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.14), 28, 0.05, 0, 10);
 }
 .dock-tile {
-    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(226,240,240,0.7));
+    -fx-background-color: #F3EEE5;
     -fx-background-radius: 18; -fx-border-radius: 18;
-    -fx-border-color: rgba(255,255,255,0.95);
+    -fx-border-color: #E6DDCF;
     -fx-min-width: 54; -fx-min-height: 54; -fx-pref-width: 54; -fx-pref-height: 54;
-    -fx-effect: dropshadow(gaussian, rgba(24,84,92,0.16), 10, 0.05, 0, 4);
     -fx-cursor: hand;
 }
-.dock-tile .icone { -fx-background-color: #2f6d70; }
-.dock-item:hover .dock-tile .icone { -fx-background-color: #0f8a8f; }
-.dock-item-actif .dock-tile {
-    -fx-background-color: linear-gradient(to bottom right, #0d7a82, #19a3a1);
-    -fx-border-color: rgba(255,255,255,0.4);
-    -fx-effect: dropshadow(gaussian, rgba(13,122,130,0.55), 16, 0.1, 0, 6);
+.dock-tile .icone { -fx-background-color: #3A322B; }
+.dock-item:hover .dock-tile { -fx-background-color: #F8E3D8; -fx-border-color: #F0C3AE; }
+.dock-item:hover .dock-tile .icone { -fx-background-color: #E0582B; }
+.dock-item-actif .dock-tile, .dock-item-actif:hover .dock-tile {
+    -fx-background-color: #1A1612;
+    -fx-border-color: #1A1612;
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.30), 14, 0.1, 0, 5);
 }
-.dock-item-actif .dock-tile .icone { -fx-background-color: white; }
-.dock-caption { -fx-font-size: 10px; -fx-text-fill: #4b7373; }
-.dock-item-actif .dock-caption { -fx-text-fill: #0c6e75; -fx-font-weight: bold; }
-.dock-dot { -fx-background-color: #14a0a0; -fx-background-radius: 3; }
-.dock-sep { -fx-background-color: rgba(31,75,75,0.15); -fx-min-width: 1; -fx-pref-width: 1; -fx-max-width: 1; }
+.dock-item-actif .dock-tile .icone, .dock-item-actif:hover .dock-tile .icone { -fx-background-color: #F3EEE5; }
+.app-root .dock-caption { -fx-font-size: 10px; -fx-text-fill: #6B6259; }
+.app-root .dock-item-actif .dock-caption { -fx-text-fill: #1A1612; -fx-font-weight: bold; }
+.dock-dot { -fx-background-color: #E0582B; -fx-background-radius: 3; }
+.dock-sep { -fx-background-color: #E6DDCF; -fx-min-width: 1; -fx-pref-width: 1; -fx-max-width: 1; }
 .dock-badge {
-    -fx-background-color: #f27a86; -fx-background-radius: 10;
+    -fx-background-color: #E0582B; -fx-background-radius: 10;
     -fx-min-width: 18; -fx-min-height: 18; -fx-pref-height: 18;
 }
-.dock-badge .label { -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; }
+.app-root .dock-badge .label { -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; }
 
 /* ---------- Fenêtre volante d'un groupe ---------- */
 .popover {
-    -fx-background-color: linear-gradient(to bottom, rgba(250,253,253,0.99), rgba(234,246,246,0.98));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 22; -fx-border-radius: 22;
-    -fx-border-color: rgba(255,255,255,0.95);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 14;
-    -fx-effect: dropshadow(gaussian, rgba(24,84,92,0.35), 34, 0.05, 0, 14);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.20), 32, 0.05, 0, 12);
 }
-.popover-title { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6a8c8c; }
+.app-root .popover-title { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #9A8F83; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
 .pop-item {
     -fx-background-radius: 14; -fx-padding: 8 10 8 8; -fx-cursor: hand;
 }
-.pop-item:hover { -fx-background-color: rgba(20,160,160,0.13); }
-.pop-item-actif { -fx-background-color: rgba(20,160,160,0.18); }
-.pop-item .label { -fx-font-size: 13px; -fx-text-fill: #1f4b4b; }
+.pop-item:hover { -fx-background-color: #F3EEE5; }
+.pop-item-actif { -fx-background-color: #F8E3D8; }
+.app-root .pop-item .label { -fx-font-size: 13px; -fx-text-fill: #1A1612; }
 .pop-icon-box {
-    -fx-background-color: linear-gradient(to bottom right, #4cc3cb, #b0eaee);
+    -fx-background-color: #1A1612;
     -fx-background-radius: 11;
     -fx-min-width: 32; -fx-min-height: 32; -fx-pref-width: 32; -fx-pref-height: 32;
 }
-.pop-icon-box .icone { -fx-background-color: white; }
+.pop-item-actif .pop-icon-box { -fx-background-color: #E0582B; }
+.pop-icon-box .icone { -fx-background-color: #F3EEE5; }
 
 /* ---------- Palette de commandes ---------- */
-.scrim { -fx-background-color: rgba(18,58,58,0.28); }
+.scrim { -fx-background-color: rgba(26,22,18,0.30); }
 .palette {
-    -fx-background-color: linear-gradient(to bottom, rgba(250,253,253,0.97), rgba(234,245,245,0.95));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 24; -fx-border-radius: 24;
-    -fx-border-color: rgba(255,255,255,0.95);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 16;
-    -fx-effect: dropshadow(gaussian, rgba(18,58,58,0.45), 44, 0.05, 0, 18);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.35), 44, 0.05, 0, 18);
 }
 .palette-field {
-    -fx-background-color: rgba(255,255,255,0.9);
+    -fx-background-color: white;
     -fx-background-radius: 16; -fx-border-radius: 16;
-    -fx-border-color: rgba(20,160,160,0.35);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 12 16 12 16; -fx-font-size: 15px;
-    -fx-prompt-text-fill: #8aa8a8;
+    -fx-text-fill: #1A1612;
+    -fx-prompt-text-fill: #9A8F83;
 }
-.palette-field:focused { -fx-border-color: #14a0a0; }
+.palette-field:focused { -fx-border-color: #E0582B; }
 .palette-row { -fx-background-radius: 14; -fx-padding: 8 10 8 8; -fx-cursor: hand; }
-.palette-row-sel { -fx-background-color: rgba(20,160,160,0.16); }
-.palette-hint { -fx-font-size: 10px; -fx-text-fill: #7b9a9a; }
-.palette-section { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7b9a9a; -fx-padding: 8 4 2 4; }
+.palette-row-sel { -fx-background-color: #F8E3D8; }
+.app-root .palette-hint { -fx-font-size: 10px; -fx-text-fill: #9A8F83; }
+.app-root .palette-section { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #9A8F83; -fx-padding: 8 4 2 4; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
 
-/* ---------- Écrans historiques dans un panneau en verre ---------- */
+/* ---------- Écrans historiques dans le panneau ---------- */
 .glass-panel .content-area { -fx-background-color: transparent; }
-.glass-panel .section-title { -fx-text-fill: #0f3534; }
+.glass-panel .section-title { -fx-text-fill: #1A1612; -fx-font-size: 18px; }
 .glass-panel .primary-button-small, .glass-panel .primary-button {
-    -fx-background-color: linear-gradient(to right, #0f7f86, #1aa0a0);
-    -fx-text-fill: white; -fx-background-radius: 14;
+    -fx-background-color: #1A1612;
+    -fx-text-fill: #F3EEE5; -fx-background-radius: 14;
 }
-.glass-panel .form-panel { -fx-background-color: rgba(255,255,255,0.40); }
+.glass-panel .primary-button-small:hover, .glass-panel .primary-button:hover { -fx-background-color: #E0582B; -fx-text-fill: white; }
+.glass-panel .form-panel { -fx-background-color: #F6F1E8; -fx-border-color: #E6DDCF; }
 .glass-panel .secondary-button { -fx-background-radius: 14; }
-.glass-panel .table-view { -fx-background-color: rgba(255,255,255,0.45); -fx-background-radius: 14; }
-.glass-panel .table-view .column-header-background { -fx-background-color: rgba(20,160,160,0.12); }
-.glass-panel .table-row-cell { -fx-background-color: transparent; }
-.glass-panel .table-row-cell:odd { -fx-background-color: rgba(255,255,255,0.25); }
-.glass-panel .table-row-cell:selected { -fx-background-color: rgba(20,160,160,0.28); }
+.glass-panel .table-view {
+    -fx-background-color: white; -fx-background-radius: 14;
+    -fx-border-color: #E6DDCF; -fx-border-radius: 14;
+}
+.glass-panel .table-view .column-header-background { -fx-background-color: #F3EEE5; }
+.glass-panel .table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #E6DDCF transparent transparent;
+}
+.glass-panel .table-view .column-header .label { -fx-text-fill: #6B6259; -fx-font-weight: bold; }
+.glass-panel .table-view .filler { -fx-background-color: #F3EEE5; }
+.glass-panel .table-row-cell { -fx-background-color: transparent; -fx-text-background-color: #1A1612; }
+.glass-panel .table-row-cell:odd { -fx-background-color: #FBF8F2; }
+.glass-panel .table-row-cell:hover { -fx-background-color: #F6F1E8; }
+.glass-panel .table-row-cell:selected { -fx-background-color: #F8E3D8; -fx-text-background-color: #1A1612; }
 
 .transparent-scroll, .transparent-scroll > .viewport { -fx-background-color: transparent; }
 .transparent-scroll .scroll-bar { -fx-opacity: 0.55; }
 
-.icone { -fx-background-color: #2f6d70; }
+.icone { -fx-background-color: #3A322B; }
+
+/* Contrôles de formulaire : bordure sable, focus orange */
+.app-root .text-field, .app-root .password-field, .app-root .combo-box, .app-root .date-picker, .app-root .text-area {
+    -fx-focus-color: #E0582B;
+    -fx-faint-focus-color: rgba(224,88,43,0.18);
+    -fx-accent: #E0582B;
+}
+.glass-panel .text-field, .glass-panel .password-field, .glass-panel .text-area,
+.glass-panel .combo-box, .glass-panel .date-picker, .glass-panel .choice-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10; -fx-border-radius: 10;
+    -fx-border-color: #E6DDCF;
+    -fx-text-fill: #1A1612;
+    -fx-prompt-text-fill: #A89D90;
+}
+.glass-panel .date-picker .text-field { -fx-border-color: transparent; }
+.glass-panel .text-field:focused, .glass-panel .password-field:focused, .glass-panel .text-area:focused,
+.glass-panel .combo-box:focused, .glass-panel .date-picker:focused, .glass-panel .choice-box:focused {
+    -fx-border-color: #E0582B;
+}
+.glass-panel .combo-box .arrow, .glass-panel .date-picker .arrow, .glass-panel .choice-box .arrow { -fx-background-color: #6B6259; }
+.glass-panel .combo-box .arrow-button, .glass-panel .date-picker .arrow-button { -fx-background-color: transparent; }
+.app-root .check-box .box {
+    -fx-background-color: white; -fx-border-color: #D9CDBA;
+    -fx-background-radius: 5; -fx-border-radius: 5;
+}
+.app-root .check-box:selected .mark { -fx-background-color: white; }
+.app-root .check-box:selected .box { -fx-background-color: #E0582B; }
 
 
 /* ============================================================
    Écran de connexion (préfixe lg-)
    ============================================================ */
 .lg-card {
-    -fx-background-color: rgba(255,255,255,0.30);
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 28; -fx-border-radius: 28;
-    -fx-border-color: rgba(255,255,255,0.85);
-    -fx-effect: dropshadow(gaussian, rgba(24,84,92,0.32), 44, 0.05, 0, 18);
+    -fx-border-color: #E6DDCF;
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.16), 44, 0.05, 0, 16);
 }
 .lg-hero {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0a6c76 0%, #11888c 55%, #1aa5a2 100%);
+    -fx-background-color: #1A1612;
     -fx-background-radius: 28 0 0 28;
 }
 .lg-form {
-    -fx-background-color: linear-gradient(to bottom, rgba(249,253,253,0.94), rgba(233,245,245,0.90));
+    -fx-background-color: #FBF8F2;
     -fx-background-radius: 0 28 28 0;
     -fx-padding: 36 44 28 44;
 }
 
-.lg-badge {
-    -fx-background-color: rgba(255,255,255,0.20);
-    -fx-background-radius: 14;
-    -fx-min-width: 42; -fx-min-height: 42; -fx-pref-width: 42; -fx-pref-height: 42;
-    -fx-border-color: rgba(255,255,255,0.45); -fx-border-radius: 14;
-}
-.app-root .lg-badge .label { -fx-text-fill: white; -fx-font-size: 21px; -fx-font-weight: bold; }
-.app-root .lg-brand { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
-.app-root .lg-hero-sub { -fx-text-fill: rgba(255,255,255,0.80); -fx-font-size: 11px; }
-.app-root .lg-hero-title { -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; }
-.app-root .lg-feature { -fx-text-fill: rgba(255,255,255,0.92); -fx-font-size: 13px; }
+.app-root .lg-brand { -fx-text-fill: #F3EEE5; -fx-font-size: 18px; -fx-font-weight: bold; }
+.app-root .lg-hero-sub { -fx-text-fill: #B8AC9B; -fx-font-size: 11px; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
+.app-root .lg-hero-title { -fx-text-fill: #F3EEE5; -fx-font-size: 30px; -fx-font-weight: bold; }
+.app-root .lg-feature { -fx-text-fill: #E6DDCF; -fx-font-size: 13px; }
 .lg-check {
-    -fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 11;
+    -fx-background-color: #E0582B; -fx-background-radius: 11;
     -fx-min-width: 22; -fx-min-height: 22; -fx-pref-width: 22; -fx-pref-height: 22;
 }
 .lg-check .icone { -fx-background-color: white; }
 
-.app-root .lg-title { -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #0f3534; }
-.app-root .lg-subtitle { -fx-font-size: 13px; -fx-text-fill: #5f8585; }
-.app-root .lg-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2b5555; }
-.app-root .lg-footer { -fx-font-size: 10px; -fx-text-fill: #8aa8a8; }
+.app-root .lg-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1A1612; }
+.app-root .lg-subtitle { -fx-font-size: 13px; -fx-text-fill: #6B6259; }
+.app-root .lg-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3A322B; }
+.app-root .lg-footer { -fx-font-size: 10px; -fx-text-fill: #9A8F83; -fx-font-family: "Consolas", "Cascadia Mono", monospace; }
 
 .lg-shell {
-    -fx-background-color: rgba(255,255,255,0.85);
+    -fx-background-color: white;
     -fx-background-radius: 16; -fx-border-radius: 16;
-    -fx-border-color: rgba(20,160,160,0.22);
+    -fx-border-color: #E6DDCF;
     -fx-padding: 0 8 0 14;
 }
-.lg-shell .icone { -fx-background-color: #6fa0a2; }
+.lg-shell .icone { -fx-background-color: #9A8F83; }
 .lg-shell-focus {
-    -fx-border-color: #14a0a0;
-    -fx-effect: dropshadow(gaussian, rgba(20,160,160,0.28), 10, 0.1, 0, 0);
+    -fx-border-color: #E0582B;
+    -fx-effect: dropshadow(gaussian, rgba(224,88,43,0.22), 10, 0.1, 0, 0);
 }
-.lg-shell-focus .icone { -fx-background-color: #0f8a8f; }
-.lg-shell-erreur { -fx-border-color: #e0626f; }
+.lg-shell-focus .icone { -fx-background-color: #E0582B; }
+.lg-shell-erreur { -fx-border-color: #C0392B; }
 
 .lg-shell .text-field, .lg-shell .password-field {
     -fx-background-color: transparent;
@@ -312,30 +355,30 @@
     -fx-faint-focus-color: transparent;
     -fx-padding: 13 4 13 4;
     -fx-font-size: 14px;
-    -fx-text-fill: #0f3534;
-    -fx-prompt-text-fill: #93b0b0;
+    -fx-text-fill: #1A1612;
+    -fx-prompt-text-fill: #A89D90;
 }
 
 .lg-eye { -fx-background-color: transparent; -fx-padding: 6; -fx-cursor: hand; }
-.lg-eye .icone { -fx-background-color: #7aa0a2; }
-.lg-eye:hover .icone { -fx-background-color: #0f8a8f; }
+.lg-eye .icone { -fx-background-color: #9A8F83; }
+.lg-eye:hover .icone { -fx-background-color: #E0582B; }
 
 .lg-button {
-    -fx-background-color: linear-gradient(to right, #0d7a82, #1aa3a1);
+    -fx-background-color: #1A1612;
     -fx-background-radius: 16;
-    -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+    -fx-text-fill: #F3EEE5; -fx-font-size: 14px; -fx-font-weight: bold;
     -fx-padding: 13 20 13 20;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(13,122,130,0.40), 16, 0.05, 0, 6);
+    -fx-effect: dropshadow(gaussian, rgba(26,22,18,0.22), 14, 0.05, 0, 5);
 }
-.lg-button:hover { -fx-background-color: linear-gradient(to right, #0b8d96, #21b5b2); }
-.lg-button:pressed { -fx-background-color: linear-gradient(to right, #096870, #158f8d); }
-.lg-button:disabled { -fx-opacity: 0.65; }
+.lg-button:hover { -fx-background-color: #E0582B; -fx-text-fill: white; }
+.lg-button:pressed { -fx-background-color: #C2461D; }
+.lg-button:disabled { -fx-opacity: 0.6; }
 
 .app-root .lg-error {
-    -fx-background-color: rgba(242,122,134,0.16);
+    -fx-background-color: #F9E1DC;
     -fx-background-radius: 12;
-    -fx-text-fill: #b4414c;
+    -fx-text-fill: #A3301F;
     -fx-font-size: 12px;
     -fx-padding: 9 12 9 12;
 }
@@ -344,17 +387,17 @@
 .lg-form-compact { -fx-padding: 18 36 14 36; }
 
 .lg-step {
-    -fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 14;
+    -fx-background-color: transparent; -fx-background-radius: 14;
     -fx-min-width: 28; -fx-min-height: 28; -fx-pref-width: 28; -fx-pref-height: 28;
-    -fx-border-color: rgba(255,255,255,0.45); -fx-border-radius: 14;
+    -fx-border-color: #E0582B; -fx-border-radius: 14; -fx-border-width: 1.5;
 }
-.app-root .lg-step .label { -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; }
+.app-root .lg-step .label { -fx-text-fill: #E0582B; -fx-font-size: 12px; -fx-font-weight: bold; }
 
-.lg-seg { -fx-background-color: rgba(31,75,75,0.13); -fx-background-radius: 3; }
-.lg-seg-faible { -fx-background-color: #e8707c; }
-.lg-seg-moyen  { -fx-background-color: #f2b04a; }
-.lg-seg-fort   { -fx-background-color: #2fb67c; }
+.lg-seg { -fx-background-color: #E6DDCF; -fx-background-radius: 3; }
+.lg-seg-faible { -fx-background-color: #C0392B; }
+.lg-seg-moyen  { -fx-background-color: #E0582B; }
+.lg-seg-fort   { -fx-background-color: #2F8A57; }
 
-.app-root .lg-hint { -fx-font-size: 11px; -fx-text-fill: #6a8c8c; }
-.app-root .lg-hint-ok { -fx-text-fill: #1f9d6a; }
-.app-root .lg-hint-ko { -fx-text-fill: #c4505c; }
+.app-root .lg-hint { -fx-font-size: 11px; -fx-text-fill: #6B6259; }
+.app-root .lg-hint-ok { -fx-text-fill: #2F8A57; }
+.app-root .lg-hint-ko { -fx-text-fill: #C0392B; }

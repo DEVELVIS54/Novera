@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -33,7 +34,7 @@
                 <padding><Insets top="36" right="32" bottom="30" left="36"/></padding>
 
                 <HBox spacing="12" alignment="CENTER_LEFT">
-                    <StackPane styleClass="lg-badge"><Label text="N"/></StackPane>
+                    <ImageView fitWidth="50" fitHeight="50" preserveRatio="true" smooth="true" styleClass="lg-logo"><image><Image url="@../images/novera-logo-clair.png"/></image></ImageView>
                     <Label text="Novera" styleClass="lg-brand"/>
                 </HBox>
 

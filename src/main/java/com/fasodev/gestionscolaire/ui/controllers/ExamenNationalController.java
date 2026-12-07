@@ -284,12 +284,12 @@ public class ExamenNationalController implements Initializable {
                 // Boutons pour choisir ADMIS ou REFUSÉ
                 Button btnAdmis = new Button("✓ Admis");
                 btnAdmis.setPrefWidth(70);
-                btnAdmis.setStyle("-fx-font-size: 10; -fx-background-color: #27ae60; -fx-text-fill: white;");
+                btnAdmis.setStyle("-fx-font-size: 10; -fx-background-color: #2F8A57; -fx-text-fill: white;");
                 btnAdmis.setOnAction(e -> saisirResultat(resultat, "admis", null));
 
                 Button btnRefuse = new Button("✗ Refusé");
                 btnRefuse.setPrefWidth(70);
-                btnRefuse.setStyle("-fx-font-size: 10; -fx-background-color: #e74c3c; -fx-text-fill: white;");
+                btnRefuse.setStyle("-fx-font-size: 10; -fx-background-color: #C0392B; -fx-text-fill: white;");
                 btnRefuse.setOnAction(e -> ouvrirDialogueRefuse(resultat));
 
                 actions.getChildren().addAll(btnAdmis, btnRefuse);

@@ -18,7 +18,7 @@
 
     <!-- Statistiques -->
     <Label fx:id="lblStatistiques" text="📊 Réinscriptions : 0 confirmées, 0 en attente" 
-           style="-fx-font-size: 12; -fx-text-fill: #333; -fx-font-weight: bold;"/>
+           style="-fx-font-size: 12; -fx-text-fill: #1A1612; -fx-font-weight: bold;"/>
 
     <!-- Onglets -->
     <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
@@ -45,7 +45,7 @@
                 </TableView>
 
                 <Label text="💡 Cliquer [✓ Confirmer] pour valider la réinscription du parent" 
-                       wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #666;"/>
+                       wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #6B6259;"/>
 
             </VBox>
         </Tab>
@@ -71,7 +71,7 @@
                 </TableView>
 
                 <Label text="✅ Ces étudiants sont confirmés pour la réinscription" 
-                       wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #27ae60;"/>
+                       wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #2F8A57;"/>
 
             </VBox>
         </Tab>
@@ -87,7 +87,7 @@
     </TabPane>
 
     <!-- Bloc d'info -->
-    <VBox spacing="5" style="-fx-background-color: #f0f8ff; -fx-padding: 10; -fx-border-radius: 3;">
+    <VBox spacing="5" style="-fx-background-color: #F8E3D8; -fx-padding: 10; -fx-border-radius: 3;">
         <Label text="ℹ️ Flux Réinscription :" styleClass="label-bold" style="-fx-font-size: 11;"/>
         <Label text="• Élève admis examen → Demande réinscription créée (En attente)" 
                wrapText="true" style="-fx-font-size: 10;"/>
@@ -96,7 +96,7 @@
         <Label text="• Délai expiré ou refus → Élève considéré Parti" 
                wrapText="true" style="-fx-font-size: 10;"/>
         <Label text="• Cas spécial : Classe Terminale (fin de parcours) → Sortie automatique, pas de réinscription" 
-               wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #e74c3c;"/>
+               wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #C0392B;"/>
     </VBox>
 
 </VBox>

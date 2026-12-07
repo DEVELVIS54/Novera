@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -46,6 +47,10 @@ public class Main extends Application {
         );
 
         primaryStage.setTitle("Novera");
+        for (int taille : new int[] {16, 32, 48, 64, 128, 256}) {
+            URL icone = getClass().getResource("/images/novera-icone-" + taille + ".png");
+            if (icone != null) primaryStage.getIcons().add(new Image(icone.toExternalForm()));
+        }
         primaryStage.setScene(scene);
         primaryStage.setMinWidth(800);
         primaryStage.setMinHeight(600);

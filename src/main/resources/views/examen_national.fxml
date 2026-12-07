@@ -17,7 +17,7 @@
     <Label text="📋 Gestion des Examens Nationaux" styleClass="section-title"/>
 
     <!-- Panneau de contrôle -->
-    <VBox spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-padding: 15;">
+    <VBox spacing="10" style="-fx-border-color: #E6DDCF; -fx-border-radius: 5; -fx-padding: 15;">
 
         <!-- Sélection classe & année -->
         <HBox spacing="20" alignment="CENTER_LEFT">
@@ -30,7 +30,7 @@
 
         <!-- Affichage nom examen -->
         <Label fx:id="lblNomExamen" text="📋 Examen : CEP" 
-               style="-fx-font-weight: bold; -fx-font-size: 12; -fx-text-fill: #333;"/>
+               style="-fx-font-weight: bold; -fx-font-size: 12; -fx-text-fill: #1A1612;"/>
 
         <!-- Boutons d'action -->
         <HBox spacing="10" alignment="CENTER_LEFT">
@@ -46,7 +46,7 @@
 
     <!-- Statistiques -->
     <Label fx:id="lblStatistiques" text="📊 Résultats : 0 ADMIS | 0 REFUSÉS" 
-           style="-fx-font-size: 12; -fx-text-fill: #333; -fx-font-weight: bold;"/>
+           style="-fx-font-size: 12; -fx-text-fill: #1A1612; -fx-font-weight: bold;"/>
 
     <!-- Tableau des résultats -->
     <VBox spacing="5" VBox.vgrow="ALWAYS">
@@ -70,14 +70,14 @@
         </TableView>
 
         <!-- Légende -->
-        <VBox spacing="5" style="-fx-background-color: #f9f9f9; -fx-padding: 10; -fx-border-radius: 3;">
+        <VBox spacing="5" style="-fx-background-color: #F6F1E8; -fx-padding: 10; -fx-border-radius: 3;">
             <Label text="Instructions :" styleClass="label-bold" style="-fx-font-size: 11;"/>
             <Label text="1️⃣ Créer dossiers : Générer un dossier par étudiant de la classe d'examen" 
                    wrapText="true" style="-fx-font-size: 10;"/>
             <Label text="2️⃣ Saisir résultats : Pour chaque étudiant, cliquer [✓ Admis] ou [✗ Refusé]" 
                    wrapText="true" style="-fx-font-size: 10;"/>
             <Label text="   Si refusé : Choisir Redouble ou Parti" 
-                   wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #e74c3c;"/>
+                   wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #C0392B;"/>
             <Label text="3️⃣ Créer réinscriptions : Pour les admis (sauf Terminale = sortie automatique)" 
                    wrapText="true" style="-fx-font-size: 10;"/>
             <Label text="4️⃣ Appliquer décisions : Finaliser (Redouble/Parti pour refusés, Réinscription pour admis)" 

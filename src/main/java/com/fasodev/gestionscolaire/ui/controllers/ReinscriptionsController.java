@@ -166,12 +166,12 @@ public class ReinscriptionsController implements Initializable {
 
             Button btnConfirmer = new Button("✓ Confirmer");
             btnConfirmer.setPrefWidth(90);
-            btnConfirmer.setStyle("-fx-font-size: 10; -fx-background-color: #27ae60; -fx-text-fill: white;");
+            btnConfirmer.setStyle("-fx-font-size: 10; -fx-background-color: #2F8A57; -fx-text-fill: white;");
             btnConfirmer.setOnAction(e -> confirmerReinscription(reinscription));
 
             Button btnRefuser = new Button("✗ Refuser");
             btnRefuser.setPrefWidth(90);
-            btnRefuser.setStyle("-fx-font-size: 10; -fx-background-color: #e74c3c; -fx-text-fill: white;");
+            btnRefuser.setStyle("-fx-font-size: 10; -fx-background-color: #C0392B; -fx-text-fill: white;");
             btnRefuser.setOnAction(e -> refuserReinscription(reinscription));
 
             actions.getChildren().addAll(btnConfirmer, btnRefuser);

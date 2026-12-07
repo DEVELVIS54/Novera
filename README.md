@@ -56,7 +56,12 @@ La base n'est jamais dans le dossier d'installation : une mise à jour du logici
 - **Palette de commandes** : `Ctrl+K` (ou clic sur la barre de recherche) pour aller à une page ou
   retrouver un élève en tapant quelques lettres. Flèches, Entrée, Échap.
 - La **pastille « Année 2026-2027 »** de la barre du haut indique l'année scolaire active.
-- Le **thème** (couleurs, verre, dock) est dans `src/main/resources/css/novera-theme.css`.
+- Le **thème** est dans `src/main/resources/css/novera-theme.css` : charte « crème, encre et orange »
+  (fond `#F3EEE5`, encre `#1A1612`, accent `#E0582B`), la même que le portfolio. La palette complète
+  est en tête du fichier.
+- Le **logo** est dans `src/main/resources/images/` : `novera-logo.png` (fonds clairs),
+  `novera-logo-clair.png` (fonds sombres), `novera-icone-*.png` (icônes de fenêtre) et `novera.ico`
+  (icône du `.exe`, prise automatiquement par `construire-exe.ps1`).
 
 ## Modules
 

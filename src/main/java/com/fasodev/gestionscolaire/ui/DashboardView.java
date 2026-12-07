@@ -368,33 +368,33 @@ public final class DashboardView {
 
         Ellipse socle = new Ellipse(120, 140, 88, 24);
         socle.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
-            new Stop(0, Color.web("#58b4f5")), new Stop(1, Color.web("#1e6fd0"))));
+            new Stop(0, Color.web("#F08A5D")), new Stop(1, Color.web("#C2461D"))));
 
         Rectangle cube = new Rectangle(58, 70, 46, 46);
         cube.setArcWidth(14);
         cube.setArcHeight(14);
-        cube.setFill(Color.web("#ffffff", 0.92));
+        cube.setFill(Color.web("#F3EEE5", 0.95));
         cube.setRotate(-14);
 
         Rectangle petit = new Rectangle(112, 96, 30, 30);
         petit.setArcWidth(10);
         petit.setArcHeight(10);
-        petit.setFill(Color.web("#d6f4f4", 0.95));
+        petit.setFill(Color.web("#D9CDBA", 0.95));
         petit.setRotate(22);
 
         Circle sphere = new Circle(158, 52, 22);
         sphere.setFill(new RadialGradient(0, 0, 150, 44, 26, false, CycleMethod.NO_CYCLE,
-            new Stop(0, Color.web("#e4fb8a")), new Stop(1, Color.web("#6fb021"))));
+            new Stop(0, Color.web("#FFD9C4")), new Stop(1, Color.web("#E0582B"))));
 
         Circle anneau = new Circle(186, 104, 16);
         anneau.setFill(Color.TRANSPARENT);
-        anneau.setStroke(Color.web("#e9a6ff"));
+        anneau.setStroke(Color.web("#B8AC9B"));
         anneau.setStrokeWidth(5);
 
         Circle bille = new Circle(86, 40, 8);
-        bille.setFill(Color.web("#7ee0e6"));
+        bille.setFill(Color.web("#E0582B"));
 
-        DropShadow ombre = new DropShadow(10, 0, 5, Color.web("#04353b", 0.35));
+        DropShadow ombre = new DropShadow(10, 0, 5, Color.web("#000000", 0.40));
         for (Node n : List.of(cube, petit, sphere, anneau, bille)) n.setEffect(ombre);
 
         formes.getChildren().addAll(socle, cube, petit, sphere, anneau, bille);

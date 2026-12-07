@@ -75,15 +75,15 @@ public class MainController implements javafx.fxml.Initializable {
     private CommandPalette palette;
     private boolean estAdmin;
 
-    /** Quand l'annÃ©e active change : met l'en-tÃªte Ã  jour et revient au tableau de bord. */
+    /** Quand l'année active change : met l'en-tête à jour et revient au tableau de bord. */
     private final ChangeListener<String> surChangementAnnee = new ChangeListener<>() {
         @Override
         public void changed(ObservableValue<? extends String> observable, String ancienne, String nouvelle) {
             if (rootPane.getScene() == null || rootPane.getScene().getWindow() == null) {
-                AnneeActive.propriete().removeListener(this);   // fenÃªtre fermÃ©e (dÃ©connexion)
+                AnneeActive.propriete().removeListener(this);   // fenêtre fermée (déconnexion)
                 return;
             }
-            anneeLabel.setText("AnnÃ©e " + nouvelle);
+            anneeLabel.setText("Année " + nouvelle);
             aller("accueil");
         }
     };
@@ -97,7 +97,7 @@ public class MainController implements javafx.fxml.Initializable {
         searchIconHolder.getChildren().add(Icons.icone("search", 16));
         afficherUtilisateur();
         AnneeActive.rafraichir();
-        anneeLabel.setText("AnnÃ©e " + AnneeActive.lire());
+        anneeLabel.setText("Année " + AnneeActive.lire());
         AnneeActive.propriete().addListener(surChangementAnnee);
 
         superposition = new Superposition(couche);
@@ -167,7 +167,7 @@ public class MainController implements javafx.fxml.Initializable {
             dest("parents", "Identifiants parents", "key", "finances", false),
             dest("utilisateurs", "Utilisateurs", "user", "admin", true),
             dest("synchronisation", "Synchronisation", "cloud", "admin", true),
-            dest("annee", "AnnÃ©e scolaire", "flag", "admin", true)
+            dest("annee", "Année scolaire", "flag", "admin", true)
         );
     }
 
@@ -312,7 +312,7 @@ public class MainController implements javafx.fxml.Initializable {
 
     public void mettreAJourStatutSync(boolean online, int enAttente) {
         Platform.runLater(() -> {
-            syncStatusCircle.setStyle(online ? "-fx-fill: #2fb67c;" : "-fx-fill: #e8923a;");
+            syncStatusCircle.setStyle(online ? "-fx-fill: #2F8A57;" : "-fx-fill: #E0582B;");
             syncStatusLabel.setText(online ? "Synchronisé" : "Hors ligne");
             pendingSyncLabel.setText(enAttente > 0 ? "· " + enAttente + " en attente" : "");
             if (estAdmin && dock != null) dock.definirBadge("admin", enAttente);
@@ -323,8 +323,8 @@ public class MainController implements javafx.fxml.Initializable {
 
     /** Halos de couleur très flous (lilas, menthe, blanc) qui donnent de la profondeur au fond. */
     private void decorerFond() {
-        Circle lilas = halo(Color.web("#b9b0f0", 0.85), 270);
-        Circle menthe = halo(Color.web("#8fe0cf", 0.75), 230);
+        Circle lilas = halo(Color.web("#F2C4AC", 0.55), 270);
+        Circle menthe = halo(Color.web("#E4D3B8", 0.70), 230);
         Circle blanc = halo(Color.web("#ffffff", 0.55), 210);
         fond.getChildren().addAll(lilas, menthe, blanc);
 
