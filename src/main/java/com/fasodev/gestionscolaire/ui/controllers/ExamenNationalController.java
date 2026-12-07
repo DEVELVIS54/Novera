@@ -113,7 +113,7 @@ public class ExamenNationalController implements Initializable {
     private void mettreAJourNomExamen() {
         Classe classe = comboClasseExamen.getSelectionModel().getSelectedItem();
         if (classe != null) {
-            lblNomExamen.setText("📋 Examen : " + classe.getNomExamen());
+            lblNomExamen.setText("Examen : " + classe.getNomExamen());
         }
     }
 
@@ -139,7 +139,7 @@ public class ExamenNationalController implements Initializable {
                 Platform.runLater(() -> {
                     tableData.clear();
                     tableData.addAll(dossiers);
-                    lblStatut.setText("✅ " + dossiers.size() + " dossier(s) créé(s)");
+                    lblStatut.setText(dossiers.size() + " dossier(s) créé(s)");
                 });
 
             } catch (Exception ex) {
@@ -180,7 +180,7 @@ public class ExamenNationalController implements Initializable {
                     ExamenNationalService.creerReinscriptionsApres(admis);
 
                     Platform.runLater(() -> {
-                        afficherSucces("✅ Demandes de réinscription créées !");
+                        afficherSucces("Demandes de réinscription créées !");
                         tableResultats.refresh();
                         mettreAJourStatistiques();
                     });
@@ -234,7 +234,7 @@ public class ExamenNationalController implements Initializable {
                     ExamenNationalService.appliquerDecisionsRefuses(refuses);
 
                     Platform.runLater(() -> {
-                        afficherSucces("✅ Décisions appliquées !");
+                        afficherSucces("Décisions appliquées !");
                         tableResultats.refresh();
                         mettreAJourStatistiques();
                     });
@@ -257,7 +257,7 @@ public class ExamenNationalController implements Initializable {
         long refuses = tableData.stream().filter(r -> "refuse".equals(r.getResultat())).count();
 
         lblStatistiques.setText(String.format(
-            "📊 Résultats : %d ADMIS | %d REFUSÉS",
+            "Résultats : %d ADMIS | %d REFUSÉS",
             admis, refuses
         ));
     }
@@ -330,7 +330,7 @@ public class ExamenNationalController implements Initializable {
             VBox content = new VBox(15);
             content.setPrefWidth(300);
 
-            Button btnRedouble = new Button("📝 Redouble sa classe");
+            Button btnRedouble = new Button("Redouble sa classe");
             btnRedouble.setPrefWidth(250);
             btnRedouble.setPrefHeight(40);
             btnRedouble.setStyle("-fx-font-size: 12;");
@@ -339,7 +339,7 @@ public class ExamenNationalController implements Initializable {
                 dialog.close();
             });
 
-            Button btnParti = new Button("🚪 Quitte l'établissement");
+            Button btnParti = new Button("Quitte l'établissement");
             btnParti.setPrefWidth(250);
             btnParti.setPrefHeight(40);
             btnParti.setStyle("-fx-font-size: 12;");

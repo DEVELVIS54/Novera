@@ -52,7 +52,7 @@ public class SynchronisationController implements Initializable {
             String erreur = service.tester(url, cle);
             Platform.runLater(() -> {
                 testerButton.setDisable(false);
-                if (erreur == null) afficher("Connexion réussie ✅", false);
+                if (erreur == null) afficher("Connexion réussie.", false);
                 else afficher(erreur, true);
             });
         });

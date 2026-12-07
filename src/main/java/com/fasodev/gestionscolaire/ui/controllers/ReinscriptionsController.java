@@ -140,7 +140,7 @@ public class ReinscriptionsController implements Initializable {
         if (total > 0) {
             double taux = (confirmees.size() * 100.0) / total;
             lblStatistiques.setText(String.format(
-                "📊 Réinscriptions %s : %d confirmées, %d en attente (%.1f%% confirmées)",
+                "Réinscriptions %s : %d confirmées, %d en attente (%.1f%% confirmées)",
                 annee, confirmees.size(), enAttente.size(), taux
             ));
         }
@@ -202,7 +202,7 @@ public class ReinscriptionsController implements Initializable {
                         );
 
                         Platform.runLater(() -> {
-                            afficherSucces("✅ Réinscription confirmée !");
+                            afficherSucces("Réinscription confirmée !");
                             rafraichirEnAttente();
                             rafraichirConfirmees();
                         });
@@ -231,7 +231,7 @@ public class ReinscriptionsController implements Initializable {
                         );
 
                         Platform.runLater(() -> {
-                            afficherSucces("✅ Réinscription refusée");
+                            afficherSucces("Réinscription refusée");
                             rafraichirEnAttente();
                         });
                     } catch (Exception ex) {

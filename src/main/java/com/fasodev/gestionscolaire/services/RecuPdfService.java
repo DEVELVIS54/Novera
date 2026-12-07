@@ -131,7 +131,7 @@ public class RecuPdfService {
 
             double solde = soldeActuel.getSolde();
             String texteSolde = solde <= 0
-                ? "Soldé ✅"
+                ? "Soldé"
                 : String.format("%,.0f FCFA", solde);
 
             document.add(ligneInfo("Solde restant :", texteSolde, fontNormal, fontBold));

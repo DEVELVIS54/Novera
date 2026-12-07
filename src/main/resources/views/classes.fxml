@@ -20,9 +20,9 @@
         <padding><Insets top="20" right="15" bottom="20" left="20"/></padding>
 
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label text="🏫 Classes" styleClass="section-title"/>
+            <Label text="Classes" styleClass="section-title"/>
             <HBox HBox.hgrow="ALWAYS"/>
-            <Button text="➕ Nouvelle classe" styleClass="primary-button-small"
+            <Button text="Nouvelle classe" styleClass="primary-button-small"
                     onAction="#onNouvelleClasseClick"/>
         </HBox>
 
@@ -72,7 +72,7 @@
                     onAction="#onAnnulerClick"/>
         </HBox>
 
-        <Button fx:id="supprimerButton" text="🗑️ Supprimer cette classe"
+        <Button fx:id="supprimerButton" text="Supprimer cette classe"
                 styleClass="danger-button" maxWidth="Infinity"
                 onAction="#onSupprimerClick" managed="false" visible="false"/>
 

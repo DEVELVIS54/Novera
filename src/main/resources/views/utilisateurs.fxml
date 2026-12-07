@@ -17,17 +17,17 @@
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-    <Label text="👥 Utilisateurs" styleClass="section-title"/>
+    <Label text="Utilisateurs" styleClass="section-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="nomField" promptText="Nom d'utilisateur"/>
         <PasswordField fx:id="motDePasseField" promptText="Mot de passe"/>
-        <Button text="➕ Créer un compte Secrétaire" styleClass="primary-button-small" onAction="#onCreerClick"/>
+        <Button text="Créer un compte Secrétaire" styleClass="primary-button-small" onAction="#onCreerClick"/>
     </HBox>
 
     <HBox spacing="10">
         <Button text="Activer / désactiver" styleClass="secondary-button" onAction="#onBasculerEtatClick"/>
-        <Button text="🔑 Réinitialiser le mot de passe" styleClass="secondary-button" onAction="#onReinitialiserClick"/>
+        <Button text="Réinitialiser le mot de passe" styleClass="secondary-button" onAction="#onReinitialiserClick"/>
     </HBox>
 
     <Label fx:id="messageLabel" wrapText="true" styleClass="info-label"/>

@@ -62,12 +62,12 @@ public class EtudiantsController implements Initializable {
             new javafx.beans.property.SimpleStringProperty(cell.getValue().getMatricule()));
         colStatut.setCellValueFactory(cell ->
             new javafx.beans.property.SimpleStringProperty(
-                cell.getValue().isActif() ? "✅ Actif" : "🚪 Parti"
+                cell.getValue().isActif() ? "Actif" : "Parti"
             ));
         colSubvention.setCellValueFactory(cell ->
             new javafx.beans.property.SimpleStringProperty(
                 cell.getValue().isAffecteEtat()
-                    ? "✅ " + (cell.getValue().getPalierSubvention() != null ? cell.getValue().getPalierSubvention() : "État")
+                    ? (cell.getValue().getPalierSubvention() != null ? cell.getValue().getPalierSubvention() : "État")
                     : "—"
             ));
 
@@ -182,10 +182,10 @@ public class EtudiantsController implements Initializable {
         try {
             if (etudiantEnEdition != null) {
                 etudiantService.modifier(etudiant);
-                afficherMessage("✅ Étudiant \"" + etudiant.getNomComplet() + "\" modifié.");
+                afficherMessage("Étudiant \"" + etudiant.getNomComplet() + "\" modifié.");
             } else {
                 etudiantService.creer(etudiant);
-                afficherMessage("✅ Étudiant \"" + etudiant.getNomComplet() +
+                afficherMessage("Étudiant \"" + etudiant.getNomComplet() +
                     "\" créé (matricule : " + etudiant.getMatricule() + ").");
             }
 
@@ -228,7 +228,7 @@ public class EtudiantsController implements Initializable {
                 etudiantService.marquerCommeParti(
                     etudiantEnEdition.getId(), dateDepart, raisonDepartField.getText()
                 );
-                afficherMessage("✅ " + etudiantEnEdition.getNomComplet() + " marqué comme parti.");
+                afficherMessage(etudiantEnEdition.getNomComplet() + " marqué comme parti.");
                 rafraichirListe();
                 etudiantsTable.getSelectionModel().clearSelection();
                 reinitialiserFormulaire();

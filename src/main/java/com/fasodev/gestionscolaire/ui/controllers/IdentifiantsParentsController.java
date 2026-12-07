@@ -98,7 +98,7 @@ public class IdentifiantsParentsController implements Initializable {
                 Platform.runLater(() -> {
                     tableData.clear();
                     tableData.addAll(resultats);
-                    lblStatut.setText("✅ " + resultats.size() + " identifiant(s) généré(s) pour " + classe.getNom());
+                    lblStatut.setText(resultats.size() + " identifiant(s) généré(s) pour " + classe.getNom());
                 });
 
             } catch (Exception ex) {
@@ -141,7 +141,7 @@ public class IdentifiantsParentsController implements Initializable {
                 Platform.runLater(() -> {
                     tableData.clear();
                     tableData.addAll(resultats);
-                    lblStatut.setText("✅ " + resultats.size() + " identifiant(s) généré(s) pour toutes les classes");
+                    lblStatut.setText(resultats.size() + " identifiant(s) généré(s) pour toutes les classes");
                 });
 
             } catch (Exception ex) {
@@ -161,7 +161,7 @@ public class IdentifiantsParentsController implements Initializable {
         List<ParentIdentifiantGenere> actifs = ParentIdentifiantService.obtenirAccesActifs();
         tableData.clear();
         tableData.addAll(actifs);
-        lblStatut.setText("📊 " + actifs.size() + " accès parent actif(s)");
+        lblStatut.setText(actifs.size() + " accès parent actif(s)");
     }
 
     /**

@@ -154,10 +154,10 @@ public class MatieresController implements Initializable {
         try {
             if (matiereEnEdition != null) {
                 matiereService.modifier(matiere);
-                afficherMessage("✅ Matière \"" + matiere.getNom() + "\" modifiée.");
+                afficherMessage("Matière \"" + matiere.getNom() + "\" modifiée.");
             } else {
                 matiereService.creer(matiere);
-                afficherMessage("✅ Matière \"" + matiere.getNom() + "\" créée.");
+                afficherMessage("Matière \"" + matiere.getNom() + "\" créée.");
             }
 
             rafraichirListe();
@@ -189,7 +189,7 @@ public class MatieresController implements Initializable {
             if (reponse == ButtonType.OK) {
                 try {
                     matiereService.supprimer(matiereEnEdition.getId());
-                    afficherMessage("✅ Matière supprimée.");
+                    afficherMessage("Matière supprimée.");
                     rafraichirListe();
                     reinitialiserFormulaire();
                 } catch (IllegalStateException e) {

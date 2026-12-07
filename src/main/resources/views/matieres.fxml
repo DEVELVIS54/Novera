@@ -19,10 +19,10 @@
         <padding><Insets top="20" right="15" bottom="20" left="20"/></padding>
 
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label text="📚 Matières" styleClass="section-title"/>
+            <Label text="Matières" styleClass="section-title"/>
             <HBox HBox.hgrow="ALWAYS"/>
             <ComboBox fx:id="filtreClasseCombo" promptText="Toutes les classes"/>
-            <Button text="➕ Nouvelle matière" styleClass="primary-button-small"
+            <Button text="Nouvelle matière" styleClass="primary-button-small"
                     onAction="#onNouvelleMatiereClick"/>
         </HBox>
 
@@ -84,7 +84,7 @@
                     onAction="#onAnnulerClick"/>
         </HBox>
 
-        <Button fx:id="supprimerButton" text="🗑️ Supprimer cette matière"
+        <Button fx:id="supprimerButton" text="Supprimer cette matière"
                 styleClass="danger-button" maxWidth="Infinity"
                 onAction="#onSupprimerClick" managed="false" visible="false"/>
 

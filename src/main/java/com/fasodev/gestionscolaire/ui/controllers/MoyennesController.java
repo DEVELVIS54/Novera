@@ -80,7 +80,7 @@ public class MoyennesController implements Initializable {
         boolean verrouille = "calcule_verrouille".equals(statut);
 
         if (verrouille) {
-            statutLabel.setText("🔒 Verrouillé");
+            statutLabel.setText("Verrouillé");
             calculerButton.setDisable(true);
             deverrouillerButton.setVisible(true);
             deverrouillerButton.setManaged(true);
@@ -89,7 +89,7 @@ public class MoyennesController implements Initializable {
             resultatsData.setAll(resultats);
 
         } else {
-            statutLabel.setText("🔓 Non calculé");
+            statutLabel.setText("Non calculé");
             calculerButton.setDisable(false);
             deverrouillerButton.setVisible(false);
             deverrouillerButton.setManaged(false);
@@ -115,7 +115,7 @@ public class MoyennesController implements Initializable {
                 calculService.calculerMoyennesClasse(classe.getId(), trimestre, utilisateur);
 
             resultatsData.setAll(resultats);
-            afficherMessage("✅ Moyennes calculées et verrouillées pour " +
+            afficherMessage("Moyennes calculées et verrouillées pour " +
                 resultats.size() + " étudiant(s).");
             rafraichirEtat();
 
@@ -138,7 +138,7 @@ public class MoyennesController implements Initializable {
             java.io.File pdf = new com.fasodev.gestionscolaire.services.BulletinPdfService()
                 .genererBulletinsClasse(classe.getId(), trimestre);
             com.fasodev.gestionscolaire.ui.OuvrirFichier.ouvrir(pdf);
-            afficherMessage("✅ Bulletins générés : " + pdf.getAbsolutePath());
+            afficherMessage("Bulletins générés : " + pdf.getAbsolutePath());
         } catch (IllegalStateException e) {
             afficherErreur(e.getMessage());
         } catch (RuntimeException e) {
@@ -161,7 +161,7 @@ public class MoyennesController implements Initializable {
 
         try {
             calculService.deverrouiller(classe.getId(), trimestre, raison);
-            afficherMessage("✅ Déverrouillé. Vous pouvez maintenant modifier les notes.");
+            afficherMessage("Déverrouillé. Vous pouvez maintenant modifier les notes.");
             raisonField.clear();
             rafraichirEtat();
 

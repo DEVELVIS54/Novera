@@ -24,10 +24,10 @@
         <padding><Insets top="20" right="15" bottom="20" left="20"/></padding>
 
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label text="👨‍🎓 Étudiants" styleClass="section-title"/>
+            <Label text="Étudiants" styleClass="section-title"/>
             <HBox HBox.hgrow="ALWAYS"/>
             <ComboBox fx:id="filtreClasseCombo" promptText="Toutes les classes"/>
-            <Button text="➕ Nouvel étudiant" styleClass="primary-button-small"
+            <Button text="Nouvel étudiant" styleClass="primary-button-small"
                     onAction="#onNouvelEtudiantClick"/>
         </HBox>
 
@@ -95,10 +95,10 @@
         </HBox>
 
         <VBox fx:id="departBox" spacing="8" managed="false" visible="false">
-            <Label text="⚠️ Marquer comme parti" styleClass="field-label"/>
+            <Label text="Marquer comme parti" styleClass="field-label"/>
             <DatePicker fx:id="dateDepartField" promptText="Date de départ" maxWidth="Infinity"/>
             <TextArea fx:id="raisonDepartField" promptText="Raison (optionnel)" prefRowCount="2"/>
-            <Button text="🚪 Confirmer le départ" styleClass="danger-button" maxWidth="Infinity"
+            <Button text="Confirmer le départ" styleClass="danger-button" maxWidth="Infinity"
                     onAction="#onMarquerPartiClick"/>
         </VBox>
 

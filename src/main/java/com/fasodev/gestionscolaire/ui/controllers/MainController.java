@@ -203,6 +203,26 @@ public class MainController implements javafx.fxml.Initializable {
             ? SessionManager.getUtilisateurConnecte().getNomUtilisateur() : SessionManager.getNomAffiche();
     }
 
+    /** Icône du titre de chaque écran (mêmes icônes que le dock et la palette). */
+    private static final Map<String, String> ICONES_TITRES = Map.ofEntries(
+        Map.entry("etudiants", "people"), Map.entry("classes", "school"), Map.entry("matieres", "book"),
+        Map.entry("reinscriptions", "refresh"), Map.entry("recherche", "search"), Map.entry("notes", "edit"),
+        Map.entry("moyennes", "chart"), Map.entry("passage_classe", "trend"), Map.entry("examen_national", "flag"),
+        Map.entry("paiements", "wallet"), Map.entry("frais_scolarite", "receipt"),
+        Map.entry("identifiants_parents", "key"), Map.entry("utilisateurs", "user"),
+        Map.entry("synchronisation", "cloud"), Map.entry("annee_scolaire", "flag"));
+
+    /** Met l'icône de l'écran devant son titre (classe CSS "section-title"). */
+    private static void ajouterIconeTitre(Node vue, String cheminFxml) {
+        String nom = cheminFxml.substring(cheminFxml.lastIndexOf('/') + 1).replace(".fxml", "");
+        String icone = ICONES_TITRES.get(nom);
+        if (icone == null || !(vue.lookup(".section-title") instanceof Label titre)) return;
+        StackPane pastille = new StackPane(Icons.icone(icone, 16));
+        pastille.getStyleClass().add("title-icon");
+        titre.setGraphic(pastille);
+        titre.setGraphicTextGap(12);
+    }
+
     private void naviguerVers(String cheminFxml) {
         try {
             URL url = getClass().getResource(cheminFxml);
@@ -215,6 +235,7 @@ public class MainController implements javafx.fxml.Initializable {
             }
 
             Node vue = new FXMLLoader(url).load();
+            ajouterIconeTitre(vue, cheminFxml);
 
             // Les écrans historiques sont présentés dans un panneau en verre aux coins arrondis
             StackPane panneau = new StackPane(vue);

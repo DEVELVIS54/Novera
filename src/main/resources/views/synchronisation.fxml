@@ -15,7 +15,7 @@
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-    <Label text="☁️ Synchronisation avec le serveur" styleClass="section-title"/>
+    <Label text="Synchronisation avec le serveur" styleClass="section-title"/>
 
     <Label wrapText="true" styleClass="info-label"
            text="L'application fonctionne toujours en local. Les modifications sont envoyées au serveur dès qu'il est joignable."/>
@@ -27,14 +27,14 @@
         <Label text="Clé d'accès" styleClass="field-label"/>
         <PasswordField fx:id="cleField"/>
         <HBox spacing="10">
-            <Button text="💾 Enregistrer" styleClass="primary-button-small" onAction="#onEnregistrerClick"/>
-            <Button fx:id="testerButton" text="🔌 Tester la connexion" styleClass="secondary-button"
+            <Button text="Enregistrer" styleClass="primary-button-small" onAction="#onEnregistrerClick"/>
+            <Button fx:id="testerButton" text="Tester la connexion" styleClass="secondary-button"
                     onAction="#onTesterClick"/>
         </HBox>
     </VBox>
 
     <HBox spacing="12">
-        <Button fx:id="synchroButton" text="🔄 Synchroniser maintenant" styleClass="primary-button-small"
+        <Button fx:id="synchroButton" text="Synchroniser maintenant" styleClass="primary-button-small"
                 onAction="#onSynchroniserClick"/>
     </HBox>
 

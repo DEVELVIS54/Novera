@@ -14,7 +14,7 @@
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
     <!-- Titre -->
-    <Label text="🔑 Gestion des identifiants parents" styleClass="section-title"/>
+    <Label text="Gestion des identifiants parents" styleClass="section-title"/>
 
     <!-- Panneau de contrôle -->
     <VBox spacing="10" style="-fx-border-color: #E6DDCF; -fx-border-radius: 5; -fx-padding: 15;">
@@ -28,14 +28,14 @@
 
         <!-- Boutons d'action -->
         <HBox spacing="10" alignment="CENTER_LEFT">
-            <Button fx:id="btnGenererPourClasse" text="📝 Générer pour cette classe"
+            <Button fx:id="btnGenererPourClasse" text="Générer pour cette classe"
                     styleClass="btn-primary"/>
-            <Button fx:id="btnGenererTous" text="📋 Générer pour TOUTES les classes"
+            <Button fx:id="btnGenererTous" text="Générer pour TOUTES les classes"
                     styleClass="btn-info"/>
             <Separator orientation="VERTICAL"/>
-            <Button fx:id="btnVoirActifs" text="👁 Afficher accès actifs"
+            <Button fx:id="btnVoirActifs" text="Afficher accès actifs"
                     styleClass="btn-secondary"/>
-            <Button fx:id="btnImprimerPdf" text="🖨 Imprimer en PDF"
+            <Button fx:id="btnImprimerPdf" text="Imprimer en PDF"
                     styleClass="btn-success"/>
         </HBox>
 
@@ -58,12 +58,12 @@
             </columns>
 
             <columnResizePolicy>
-                <TableView.CONSTRAINED_RESIZE_POLICY/>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
             </columnResizePolicy>
 
         </TableView>
 
-        <Label text="💡 Conseil : Générez les identifiants et imprimez les fiches avant la distribution aux parents."
+        <Label text="Conseil : Générez les identifiants et imprimez les fiches avant la distribution aux parents."
                wrapText="true"
                styleClass="help-text"/>
 

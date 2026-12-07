@@ -19,7 +19,7 @@
     <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="content-area">
         <padding><Insets top="20" right="15" bottom="20" left="20"/></padding>
 
-        <Label text="💰 Paiements" styleClass="section-title"/>
+        <Label text="Paiements" styleClass="section-title"/>
 
         <HBox spacing="12" alignment="CENTER_LEFT">
             <Label text="Classe :" styleClass="field-label"/>
@@ -72,10 +72,10 @@
 
         <Label fx:id="erreurLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
 
-        <Button text="💾 Enregistrer le paiement" styleClass="primary-button-small"
+        <Button text="Enregistrer le paiement" styleClass="primary-button-small"
                 onAction="#onEnregistrerClick" maxWidth="Infinity"/>
 
-        <Button fx:id="imprimerRecuButton" text="🖨️ Imprimer le reçu"
+        <Button fx:id="imprimerRecuButton" text="Imprimer le reçu"
                 styleClass="secondary-button" maxWidth="Infinity"
                 onAction="#onImprimerRecuClick" disable="true"/>
 

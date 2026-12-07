@@ -110,7 +110,7 @@ public class PaiementsController implements Initializable {
         fraisNormalLabel.setText("Frais normal : " + String.format("%,.0f", solde.getFraisNormal()) + " FCFA");
 
         if (solde.isSubventionAppliquee()) {
-            subventionLabel.setText("✅ Subvention État appliquée : -" +
+            subventionLabel.setText("Subvention État appliquée : -" +
                 String.format("%.0f", solde.getPourcentageReduction()) + "%");
             subventionLabel.setVisible(true);
             subventionLabel.setManaged(true);
@@ -125,8 +125,8 @@ public class PaiementsController implements Initializable {
 
         double soldeRestant = solde.getSolde();
         String texteSolde = soldeRestant <= 0
-            ? "✅ Soldé"
-            : "⚠️ Solde restant : " + String.format("%,.0f", soldeRestant) + " FCFA";
+            ? "Soldé"
+            : "Solde restant : " + String.format("%,.0f", soldeRestant) + " FCFA";
         soldeLabel.setText(texteSolde);
 
         soldeBox.setVisible(true);
@@ -166,7 +166,7 @@ public class PaiementsController implements Initializable {
                 etudiant.getId(), montant, dateField.getValue(), notesField.getText()
             );
 
-            afficherMessage("✅ Paiement de " + String.format("%,.0f", montant) + " FCFA enregistré.");
+            afficherMessage("Paiement de " + String.format("%,.0f", montant) + " FCFA enregistré.");
 
             montantField.clear();
             notesField.clear();
@@ -195,7 +195,7 @@ public class PaiementsController implements Initializable {
 
             File fichier = recuPdfService.genererRecu(paiementSelectionne, etudiant, soldeActuel);
 
-            afficherMessage("✅ Reçu généré : " + fichier.getName());
+            afficherMessage("Reçu généré : " + fichier.getName());
             recuPdfService.ouvrirFichier(fichier);
 
         } catch (RuntimeException e) {
@@ -206,9 +206,9 @@ public class PaiementsController implements Initializable {
     private String formaterStatut(String statut) {
         if (statut == null) return "";
         return switch (statut) {
-            case "payé" -> "✅ Soldé après ce paiement";
-            case "partiellement" -> "⏳ Partiel";
-            case "impayé" -> "❌ Impayé";
+            case "payé" -> "Soldé après ce paiement";
+            case "partiellement" -> "Partiel";
+            case "impayé" -> "Impayé";
             default -> statut;
         };
     }

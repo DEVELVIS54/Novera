@@ -14,17 +14,17 @@
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
     <!-- Titre -->
-    <Label text="🔄 Gestion des Réinscriptions" styleClass="section-title"/>
+    <Label text="Gestion des Réinscriptions" styleClass="section-title"/>
 
     <!-- Statistiques -->
-    <Label fx:id="lblStatistiques" text="📊 Réinscriptions : 0 confirmées, 0 en attente" 
+    <Label fx:id="lblStatistiques" text="Réinscriptions : 0 confirmées, 0 en attente" 
            style="-fx-font-size: 12; -fx-text-fill: #1A1612; -fx-font-weight: bold;"/>
 
     <!-- Onglets -->
     <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
 
         <!-- Onglet : En Attente -->
-        <Tab fx:id="tabEnAttente" text="⏳ En Attente">
+        <Tab fx:id="tabEnAttente" text="En Attente">
             <VBox spacing="10" style="-fx-padding: 15;">
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
@@ -40,11 +40,11 @@
                         <TableColumn fx:id="colActionsAttente" text="Actions" prefWidth="200" style="-fx-alignment: CENTER;"/>
                     </columns>
                     <columnResizePolicy>
-                        <TableView.CONSTRAINED_RESIZE_POLICY/>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
                     </columnResizePolicy>
                 </TableView>
 
-                <Label text="💡 Cliquer [✓ Confirmer] pour valider la réinscription du parent" 
+                <Label text="Cliquer [✓ Confirmer] pour valider la réinscription du parent" 
                        wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #6B6259;"/>
 
             </VBox>
@@ -66,11 +66,11 @@
                         <TableColumn fx:id="colConfirmeeParColumn" text="Confirmé par" prefWidth="200"/>
                     </columns>
                     <columnResizePolicy>
-                        <TableView.CONSTRAINED_RESIZE_POLICY/>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
                     </columnResizePolicy>
                 </TableView>
 
-                <Label text="✅ Ces étudiants sont confirmés pour la réinscription" 
+                <Label text="Ces étudiants sont confirmés pour la réinscription" 
                        wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #2F8A57;"/>
 
             </VBox>
@@ -88,7 +88,7 @@
 
     <!-- Bloc d'info -->
     <VBox spacing="5" style="-fx-background-color: #F8E3D8; -fx-padding: 10; -fx-border-radius: 3;">
-        <Label text="ℹ️ Flux Réinscription :" styleClass="label-bold" style="-fx-font-size: 11;"/>
+        <Label text="Flux Réinscription :" styleClass="label-bold" style="-fx-font-size: 11;"/>
         <Label text="• Élève admis examen → Demande réinscription créée (En attente)" 
                wrapText="true" style="-fx-font-size: 10;"/>
         <Label text="• Parent confirme (email reçu via futur portail) → Statut Confirmée" 

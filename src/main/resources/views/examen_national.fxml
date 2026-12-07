@@ -14,7 +14,7 @@
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
     <!-- Titre -->
-    <Label text="📋 Gestion des Examens Nationaux" styleClass="section-title"/>
+    <Label text="Gestion des Examens Nationaux" styleClass="section-title"/>
 
     <!-- Panneau de contrôle -->
     <VBox spacing="10" style="-fx-border-color: #E6DDCF; -fx-border-radius: 5; -fx-padding: 15;">
@@ -29,12 +29,12 @@
         </HBox>
 
         <!-- Affichage nom examen -->
-        <Label fx:id="lblNomExamen" text="📋 Examen : CEP" 
+        <Label fx:id="lblNomExamen" text="Examen : CEP" 
                style="-fx-font-weight: bold; -fx-font-size: 12; -fx-text-fill: #1A1612;"/>
 
         <!-- Boutons d'action -->
         <HBox spacing="10" alignment="CENTER_LEFT">
-            <Button fx:id="btnCreerDossiers" text="📝 Créer Dossiers Examen" styleClass="btn-primary" prefWidth="200"/>
+            <Button fx:id="btnCreerDossiers" text="Créer Dossiers Examen" styleClass="btn-primary" prefWidth="200"/>
             <Button fx:id="btnCreerReinscriptions" text="✓ Créer Réinscriptions" styleClass="btn-success" prefWidth="200"/>
             <Button fx:id="btnAppliquerDecisions" text="✓ Appliquer Décisions" styleClass="btn-warning" prefWidth="200"/>
         </HBox>
@@ -45,7 +45,7 @@
     </VBox>
 
     <!-- Statistiques -->
-    <Label fx:id="lblStatistiques" text="📊 Résultats : 0 ADMIS | 0 REFUSÉS" 
+    <Label fx:id="lblStatistiques" text="Résultats : 0 ADMIS | 0 REFUSÉS" 
            style="-fx-font-size: 12; -fx-text-fill: #1A1612; -fx-font-weight: bold;"/>
 
     <!-- Tableau des résultats -->
@@ -64,7 +64,7 @@
             </columns>
 
             <columnResizePolicy>
-                <TableView.CONSTRAINED_RESIZE_POLICY/>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
             </columnResizePolicy>
 
         </TableView>
@@ -72,15 +72,15 @@
         <!-- Légende -->
         <VBox spacing="5" style="-fx-background-color: #F6F1E8; -fx-padding: 10; -fx-border-radius: 3;">
             <Label text="Instructions :" styleClass="label-bold" style="-fx-font-size: 11;"/>
-            <Label text="1️⃣ Créer dossiers : Générer un dossier par étudiant de la classe d'examen" 
+            <Label text="1. Créer dossiers : Générer un dossier par étudiant de la classe d'examen" 
                    wrapText="true" style="-fx-font-size: 10;"/>
-            <Label text="2️⃣ Saisir résultats : Pour chaque étudiant, cliquer [✓ Admis] ou [✗ Refusé]" 
+            <Label text="2. Saisir résultats : Pour chaque étudiant, cliquer [✓ Admis] ou [✗ Refusé]" 
                    wrapText="true" style="-fx-font-size: 10;"/>
             <Label text="   Si refusé : Choisir Redouble ou Parti" 
                    wrapText="true" style="-fx-font-size: 10; -fx-text-fill: #C0392B;"/>
-            <Label text="3️⃣ Créer réinscriptions : Pour les admis (sauf Terminale = sortie automatique)" 
+            <Label text="3. Créer réinscriptions : Pour les admis (sauf Terminale = sortie automatique)" 
                    wrapText="true" style="-fx-font-size: 10;"/>
-            <Label text="4️⃣ Appliquer décisions : Finaliser (Redouble/Parti pour refusés, Réinscription pour admis)" 
+            <Label text="4. Appliquer décisions : Finaliser (Redouble/Parti pour refusés, Réinscription pour admis)" 
                    wrapText="true" style="-fx-font-size: 10;"/>
         </VBox>
 

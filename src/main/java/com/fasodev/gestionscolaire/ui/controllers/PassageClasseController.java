@@ -144,7 +144,7 @@ public class PassageClasseController implements Initializable {
                     tableData.clear();
                     tableData.addAll(resultats);
                     mettreAJourStatistiques(resultats);
-                    lblStatut.setText("✅ Calcul effectué pour " + resultats.size() + " étudiant(s)");
+                    lblStatut.setText("Calcul effectué pour " + resultats.size() + " étudiant(s)");
                 });
 
             } catch (Exception ex) {
@@ -192,7 +192,7 @@ public class PassageClasseController implements Initializable {
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         if (dialog.showAndWait().isPresent()) {
-            lblStatut.setText("✅ Délibérations validées");
+            lblStatut.setText("Délibérations validées");
         }
     }
 
@@ -270,7 +270,7 @@ public class PassageClasseController implements Initializable {
                     }
 
                     Platform.runLater(() -> {
-                        afficherSucces("✅ Passages appliqués avec succès !");
+                        afficherSucces("Passages appliqués avec succès !");
                         tableData.clear();
                         lblStatut.setText("Passages appliqués. Classe(s) mises à jour.");
                     });
@@ -358,7 +358,7 @@ public class PassageClasseController implements Initializable {
         long deliberation = resultats.stream().filter(r -> "DELIBERATION".equals(r.getStatutCalcule())).count();
 
         lblStatistiques.setText(String.format(
-            "📊 Résultats : %d ADMIS | %d REDOUBLE | %d DÉLIBÉRATION",
+            "Résultats : %d ADMIS | %d REDOUBLE | %d DÉLIBÉRATION",
             admis, redouble, deliberation
         ));
     }

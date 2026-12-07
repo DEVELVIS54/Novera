@@ -46,14 +46,14 @@ public class ClassesController implements Initializable {
         colExamen.setCellValueFactory(cell ->
             new javafx.beans.property.SimpleStringProperty(
                 cell.getValue().isEstClasseExamen()
-                    ? "✅ " + cell.getValue().getNomExamen()
+                    ? cell.getValue().getNomExamen()
                     : "—"
             )
         );
 
         colFinParcours.setCellValueFactory(cell ->
             new javafx.beans.property.SimpleStringProperty(
-                cell.getValue().isFinDeParcours() ? "✅ Oui" : "—"
+                cell.getValue().isFinDeParcours() ? "Oui" : "—"
             )
         );
 
@@ -135,10 +135,10 @@ public class ClassesController implements Initializable {
         try {
             if (classeEnEdition != null) {
                 classeService.modifier(classe);
-                afficherMessage("✅ Classe \"" + classe.getNom() + "\" modifiée.");
+                afficherMessage("Classe \"" + classe.getNom() + "\" modifiée.");
             } else {
                 classeService.creer(classe);
-                afficherMessage("✅ Classe \"" + classe.getNom() + "\" créée.");
+                afficherMessage("Classe \"" + classe.getNom() + "\" créée.");
             }
 
             rafraichirListe();
@@ -172,7 +172,7 @@ public class ClassesController implements Initializable {
             if (reponse == ButtonType.OK) {
                 try {
                     classeService.supprimer(classeEnEdition.getId());
-                    afficherMessage("✅ Classe supprimée.");
+                    afficherMessage("Classe supprimée.");
                     rafraichirListe();
                     reinitialiserFormulaire();
                 } catch (IllegalStateException e) {

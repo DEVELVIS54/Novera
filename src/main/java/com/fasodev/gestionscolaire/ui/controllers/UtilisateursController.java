@@ -39,7 +39,7 @@ public class UtilisateursController implements Initializable {
         colRole.setCellValueFactory(c -> new SimpleStringProperty(
             c.getValue().isAdmin() ? "Directeur" : "Secrétaire"));
         colEtat.setCellValueFactory(c -> new SimpleStringProperty(
-            c.getValue().isActif() ? "✅ Actif" : "⛔ Désactivé"));
+            c.getValue().isActif() ? "Actif" : "Désactivé"));
         table.setItems(donnees);
         recharger();
     }
