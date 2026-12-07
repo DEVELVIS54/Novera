@@ -129,5 +129,6 @@ scripts/           construire-exe.ps1
 - Le passage de classe repose sur le champ « niveau » (6eme, 5eme … terminale) ; une classe marquée
   « fin de parcours » ne passe pas à la suivante.
 - La subvention de l'État réduit les frais d'un élève affecté selon son palier (CEP ou BEPC) tant que
-  la subvention est active ; la perte automatique après un nombre de redoublements n'est pas encore codée.
+  la subvention est active. Un élève affecté perd automatiquement sa subvention quand son nombre de
+  redoublements atteint le seuil configuré (voir `SubventionEtatService.appliquerPerteSiSeuilAtteint`).
 - Le `.exe` n'est pas signé numériquement : Windows peut afficher un avertissement SmartScreen au premier lancement.

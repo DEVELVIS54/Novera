@@ -35,7 +35,7 @@ mvn spring-boot:run
 | `POST /api/sync/batch` | clé | Reçoit un lot `{deviceId, operations[]}` ; répond `{accepted[], rejected[]}` |
 | `GET /api/records/{table}?limit=&after=` | clé | Lit les données synchronisées |
 | `POST /api/parents/login` | public (5 échecs / 10 min) | Identifiant + mot de passe → jeton 2 h |
-| `GET /api/parents/me` | jeton parent | Élève, moyennes, total payé et frais de la classe |
+| `GET /api/parents/me` | jeton parent | Élève, moyennes de l'année active, frais dus (subvention déduite), total payé et reste à payer |
 
 ## Stockage
 
@@ -45,11 +45,10 @@ Seules 14 tables métier sont acceptées ; les comptes utilisateurs du desktop n
 
 ## Tests
 
-`mvn test` — tests de la validation des opérations, des jetons et de la limitation de tentatives.
+`mvn test` — tests de la validation des opérations, des jetons, de la limitation de tentatives,
+du masquage des champs sensibles, du choix de l'année et du calcul des frais dus.
 
 ## Limites actuelles
 
 - Un poste desktop par école (voir le README du desktop).
-- L'espace parents affiche le total payé et les frais de la classe, sans calculer le solde
-  (les réductions de subvention ne sont pas appliquées côté serveur).
 - Prévoir HTTPS devant le serveur (reverse proxy) avant toute mise en production.
