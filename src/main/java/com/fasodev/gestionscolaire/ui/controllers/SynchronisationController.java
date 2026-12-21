@@ -52,7 +52,7 @@ public class SynchronisationController implements Initializable {
             String erreur = service.tester(url, cle);
             Platform.runLater(() -> {
                 testerButton.setDisable(false);
-                if (erreur == null) afficher("Connexion réussie ✅", false);
+                if (erreur == null) afficher("Connexion réussie.", false);
                 else afficher(erreur, true);
             });
         });
@@ -85,7 +85,7 @@ public class SynchronisationController implements Initializable {
 
     private void afficher(String texte, boolean erreur) {
         messageLabel.setText(texte);
-        messageLabel.setStyle(erreur ? "-fx-text-fill: #b91c1c;" : "-fx-text-fill: #166534;");
+        messageLabel.setStyle(erreur ? "-fx-text-fill: #C0392B;" : "-fx-text-fill: #2F8A57;");
     }
 
     private void executer(Runnable tache) {

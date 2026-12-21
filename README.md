@@ -56,7 +56,12 @@ La base n'est jamais dans le dossier d'installation : une mise à jour du logici
 - **Palette de commandes** : `Ctrl+K` (ou clic sur la barre de recherche) pour aller à une page ou
   retrouver un élève en tapant quelques lettres. Flèches, Entrée, Échap.
 - La **pastille « Année 2026-2027 »** de la barre du haut indique l'année scolaire active.
-- Le **thème** (couleurs, verre, dock) est dans `src/main/resources/css/novera-theme.css`.
+- Le **thème** est dans `src/main/resources/css/novera-theme.css` : charte « crème, encre et orange »
+  (fond `#F3EEE5`, encre `#1A1612`, accent `#E0582B`), la même que le portfolio. La palette complète
+  est en tête du fichier.
+- Le **logo** est dans `src/main/resources/images/` : `novera-logo.png` (fonds clairs),
+  `novera-logo-clair.png` (fonds sombres), `novera-icone-*.png` (icônes de fenêtre) et `novera.ico`
+  (icône du `.exe`, prise automatiquement par `construire-exe.ps1`).
 
 ## Modules
 
@@ -129,5 +134,6 @@ scripts/           construire-exe.ps1
 - Le passage de classe repose sur le champ « niveau » (6eme, 5eme … terminale) ; une classe marquée
   « fin de parcours » ne passe pas à la suivante.
 - La subvention de l'État réduit les frais d'un élève affecté selon son palier (CEP ou BEPC) tant que
-  la subvention est active ; la perte automatique après un nombre de redoublements n'est pas encore codée.
+  la subvention est active. Un élève affecté perd automatiquement sa subvention quand son nombre de
+  redoublements atteint le seuil configuré (voir `SubventionEtatService.appliquerPerteSiSeuilAtteint`).
 - Le `.exe` n'est pas signé numériquement : Windows peut afficher un avertissement SmartScreen au premier lancement.

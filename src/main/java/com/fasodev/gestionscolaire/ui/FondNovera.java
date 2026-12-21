@@ -13,8 +13,8 @@ public final class FondNovera {
 
     /** Ajoute les halos dans le Pane (placé sous le contenu) et les repositionne selon sa taille. */
     public static void appliquer(Pane fond) {
-        Circle lilas = halo(Color.web("#b9b0f0", 0.85), 270);
-        Circle menthe = halo(Color.web("#8fe0cf", 0.75), 230);
+        Circle lilas = halo(Color.web("#F2C4AC", 0.55), 270);
+        Circle menthe = halo(Color.web("#E4D3B8", 0.70), 230);
         Circle blanc = halo(Color.web("#ffffff", 0.55), 210);
         fond.getChildren().addAll(lilas, menthe, blanc);
 

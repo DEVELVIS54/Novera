@@ -118,10 +118,10 @@ public class FraisScolariteController implements Initializable {
         try {
             if (fraisEnEdition != null) {
                 fraisService.modifier(frais);
-                afficherMessage("✅ Frais modifié.");
+                afficherMessage("Frais modifié.");
             } else {
                 fraisService.creer(frais);
-                afficherMessage("✅ Frais créé.");
+                afficherMessage("Frais créé.");
             }
 
             rafraichirListe();
@@ -152,7 +152,7 @@ public class FraisScolariteController implements Initializable {
         confirmation.showAndWait().ifPresent(reponse -> {
             if (reponse == ButtonType.OK) {
                 fraisService.supprimer(fraisEnEdition.getId());
-                afficherMessage("✅ Frais supprimé.");
+                afficherMessage("Frais supprimé.");
                 rafraichirListe();
                 reinitialiserFormulaire();
             }

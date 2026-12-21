@@ -144,7 +144,7 @@ public class PassageClasseController implements Initializable {
                     tableData.clear();
                     tableData.addAll(resultats);
                     mettreAJourStatistiques(resultats);
-                    lblStatut.setText("✅ Calcul effectué pour " + resultats.size() + " étudiant(s)");
+                    lblStatut.setText("Calcul effectué pour " + resultats.size() + " étudiant(s)");
                 });
 
             } catch (Exception ex) {
@@ -192,7 +192,7 @@ public class PassageClasseController implements Initializable {
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         if (dialog.showAndWait().isPresent()) {
-            lblStatut.setText("✅ Délibérations validées");
+            lblStatut.setText("Délibérations validées");
         }
     }
 
@@ -202,7 +202,7 @@ public class PassageClasseController implements Initializable {
     private HBox creerLigneDeliberation(ResultatPassage resultat, VBox parent) {
         HBox ligne = new HBox(15);
         ligne.setPrefHeight(60);
-        ligne.setStyle("-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-padding: 10;");
+        ligne.setStyle("-fx-border-color: #E6DDCF; -fx-border-radius: 5; -fx-padding: 10;");
         ligne.setAlignment(Pos.CENTER_LEFT);
 
         // Info étudiant
@@ -215,7 +215,7 @@ public class PassageClasseController implements Initializable {
         // Boutons ADMIS / REDOUBLE
         Button btnAdmis = new Button("✓ ADMIS");
         btnAdmis.setStyle("-fx-font-weight: bold; -fx-padding: 8; -fx-font-size: 12;");
-        btnAdmis.setStyle(btnAdmis.getStyle() + "; -fx-text-fill: white; -fx-background-color: #27ae60;");
+        btnAdmis.setStyle(btnAdmis.getStyle() + "; -fx-text-fill: white; -fx-background-color: #2F8A57;");
         btnAdmis.setOnAction(e -> {
             PassageClasseService.validerDeliberation(resultat.getId(), "ADMIS", "Directeur");
             resultat.setStatutFinal("ADMIS");
@@ -224,7 +224,7 @@ public class PassageClasseController implements Initializable {
 
         Button btnRedouble = new Button("✗ REDOUBLE");
         btnRedouble.setStyle("-fx-font-weight: bold; -fx-padding: 8; -fx-font-size: 12;");
-        btnRedouble.setStyle(btnRedouble.getStyle() + "; -fx-text-fill: white; -fx-background-color: #e74c3c;");
+        btnRedouble.setStyle(btnRedouble.getStyle() + "; -fx-text-fill: white; -fx-background-color: #C0392B;");
         btnRedouble.setOnAction(e -> {
             PassageClasseService.validerDeliberation(resultat.getId(), "REDOUBLE", "Directeur");
             resultat.setStatutFinal("REDOUBLE");
@@ -270,7 +270,7 @@ public class PassageClasseController implements Initializable {
                     }
 
                     Platform.runLater(() -> {
-                        afficherSucces("✅ Passages appliqués avec succès !");
+                        afficherSucces("Passages appliqués avec succès !");
                         tableData.clear();
                         lblStatut.setText("Passages appliqués. Classe(s) mises à jour.");
                     });
@@ -321,7 +321,7 @@ public class PassageClasseController implements Initializable {
             "• Moy < Seuil redoublement → Redouble\n" +
             "• Entre les deux → Délibération (conseil de classe)"
         );
-        lblInfo.setStyle("-fx-font-size: 11; -fx-text-fill: #555;");
+        lblInfo.setStyle("-fx-font-size: 11; -fx-text-fill: #6B6259;");
         lblInfo.setWrapText(true);
 
         content.getChildren().addAll(hboxAdmission, hboxRedoublement, lblInfo);
@@ -358,7 +358,7 @@ public class PassageClasseController implements Initializable {
         long deliberation = resultats.stream().filter(r -> "DELIBERATION".equals(r.getStatutCalcule())).count();
 
         lblStatistiques.setText(String.format(
-            "📊 Résultats : %d ADMIS | %d REDOUBLE | %d DÉLIBÉRATION",
+            "Résultats : %d ADMIS | %d REDOUBLE | %d DÉLIBÉRATION",
             admis, redouble, deliberation
         ));
     }
@@ -395,12 +395,12 @@ public class PassageClasseController implements Initializable {
                     VBox choixContent = new VBox(10);
                     Button btnA = new Button("✓ Admettre");
                     btnA.setPrefWidth(150);
-                    btnA.setStyle("-fx-background-color: #27ae60; -fx-text-fill: white;");
+                    btnA.setStyle("-fx-background-color: #2F8A57; -fx-text-fill: white;");
                     btnA.setOnAction(ae -> choixDialog.setResult("ADMIS"));
 
                     Button btnR = new Button("✗ Redoubler");
                     btnR.setPrefWidth(150);
-                    btnR.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+                    btnR.setStyle("-fx-background-color: #C0392B; -fx-text-fill: white;");
                     btnR.setOnAction(ae -> choixDialog.setResult("REDOUBLE"));
 
                     choixContent.getChildren().addAll(btnA, btnR);

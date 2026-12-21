@@ -94,7 +94,7 @@ public class NotesController implements Initializable {
         String statut = calculService.getStatut(classe.getId(), trimestre);
         mettreAJourBadgeVerrou("calcule_verrouille".equals(statut));
 
-        afficherEtatVide("👈 Sélectionnez un étudiant dans la liste");
+        afficherEtatVide("Sélectionnez un étudiant dans la liste");
     }
 
     private void mettreAJourBadgeVerrou(boolean verrouille) {
@@ -102,7 +102,7 @@ public class NotesController implements Initializable {
         verrouBadge.setManaged(verrouille);
         if (verrouille) {
             verrouBadge.setText(
-                "🔒 Moyennes verrouillées pour ce trimestre. " +
+                "Moyennes verrouillées pour ce trimestre. " +
                 "Allez dans \"Calcul moyennes\" pour déverrouiller si besoin."
             );
         }
@@ -126,7 +126,7 @@ public class NotesController implements Initializable {
             return;
         }
 
-        etudiantSelectionneLabel.setText("📝 " + etudiant.getNomComplet());
+        etudiantSelectionneLabel.setText(etudiant.getNomComplet());
 
         String statut = calculService.getStatut(classe.getId(), trimestre);
         boolean verrouille = "calcule_verrouille".equals(statut);
@@ -280,28 +280,28 @@ public class NotesController implements Initializable {
             }
             noteService.effacerMoyenneDirecte(etudiantId, matiereId, classeId, trimestre);
 
-            afficherMessage("✅ Notes enregistrées.");
+            afficherMessage("Notes enregistrées.");
             rafraichirEtudiantCourant();
 
         } catch (IllegalArgumentException | IllegalStateException ex) {
-            afficherMessage("❌ " + ex.getMessage());
+            afficherMessage(ex.getMessage());
         }
     }
 
     private void enregistrerDirect(int etudiantId, int matiereId, int classeId, int trimestre, String valeur) {
         try {
             if (valeur.isBlank()) {
-                afficherMessage("❌ Veuillez saisir une moyenne.");
+                afficherMessage("Veuillez saisir une moyenne.");
                 return;
             }
             noteService.saisirNote(etudiantId, matiereId, classeId,
                 com.fasodev.gestionscolaire.models.Note.TYPE_MOYENNE_DIRECTE, trimestre, parseValeur(valeur));
 
-            afficherMessage("✅ Moyenne directe enregistrée.");
+            afficherMessage("Moyenne directe enregistrée.");
             rafraichirEtudiantCourant();
 
         } catch (IllegalArgumentException | IllegalStateException ex) {
-            afficherMessage("❌ " + ex.getMessage());
+            afficherMessage(ex.getMessage());
         }
     }
 

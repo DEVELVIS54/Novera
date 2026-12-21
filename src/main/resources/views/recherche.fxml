@@ -16,7 +16,7 @@
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-    <Label text="🔍 Recherche" styleClass="section-title"/>
+    <Label text="Recherche" styleClass="section-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <TextField fx:id="rechercheField" promptText="Nom, prénom, matricule, classe…" prefWidth="360"/>

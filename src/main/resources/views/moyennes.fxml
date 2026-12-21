@@ -17,7 +17,7 @@
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-    <Label text="📊 Calcul des moyennes" styleClass="section-title"/>
+    <Label text="Calcul des moyennes" styleClass="section-title"/>
 
     <HBox spacing="12" alignment="CENTER_LEFT">
         <Label text="Classe :" styleClass="field-label"/>
@@ -29,11 +29,11 @@
     </HBox>
 
     <HBox spacing="10">
-        <Button fx:id="calculerButton" text="📊 Calculer les moyennes de cette classe"
+        <Button fx:id="calculerButton" text="Calculer les moyennes de cette classe"
                 styleClass="primary-button-small" onAction="#onCalculerClick"/>
-        <Button fx:id="bulletinsButton" text="📄 Bulletins PDF de la classe"
+        <Button fx:id="bulletinsButton" text="Bulletins PDF de la classe"
                 styleClass="secondary-button" onAction="#onBulletinsClick"/>
-        <Button fx:id="deverrouillerButton" text="🔓 Déverrouiller"
+        <Button fx:id="deverrouillerButton" text="Déverrouiller"
                 styleClass="danger-button" onAction="#onDeverrouillerClick"
                 visible="false" managed="false"/>
     </HBox>

@@ -39,7 +39,7 @@ public class UtilisateursController implements Initializable {
         colRole.setCellValueFactory(c -> new SimpleStringProperty(
             c.getValue().isAdmin() ? "Directeur" : "Secrétaire"));
         colEtat.setCellValueFactory(c -> new SimpleStringProperty(
-            c.getValue().isActif() ? "✅ Actif" : "⛔ Désactivé"));
+            c.getValue().isActif() ? "Actif" : "Désactivé"));
         table.setItems(donnees);
         recharger();
     }
@@ -102,6 +102,6 @@ public class UtilisateursController implements Initializable {
 
     private void afficher(String texte, boolean erreur) {
         messageLabel.setText(texte);
-        messageLabel.setStyle(erreur ? "-fx-text-fill: #b91c1c;" : "-fx-text-fill: #166534;");
+        messageLabel.setStyle(erreur ? "-fx-text-fill: #C0392B;" : "-fx-text-fill: #2F8A57;");
     }
 }

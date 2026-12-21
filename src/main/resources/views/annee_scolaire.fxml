@@ -14,7 +14,7 @@
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-    <Label text="📅 Année scolaire" styleClass="section-title"/>
+    <Label text="Année scolaire" styleClass="section-title"/>
 
     <Label wrapText="true" styleClass="info-label"
            text="Les notes, les calculs de moyennes et les bulletins concernent l'année active. Les données des autres années sont conservées : changez d'année pour les consulter."/>
@@ -26,8 +26,8 @@
         <Label text="Changer d'année" styleClass="field-label"/>
         <ComboBox fx:id="anneeCombo" maxWidth="Infinity"/>
         <HBox spacing="10">
-            <Button text="✅ Activer cette année" styleClass="primary-button-small" onAction="#onActiverClick"/>
-            <Button text="➕ Ouvrir l'année suivante" styleClass="secondary-button" onAction="#onOuvrirSuivanteClick"/>
+            <Button text="Activer cette année" styleClass="primary-button-small" onAction="#onActiverClick"/>
+            <Button text="Ouvrir l'année suivante" styleClass="secondary-button" onAction="#onOuvrirSuivanteClick"/>
         </HBox>
     </VBox>
 

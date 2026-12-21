@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
@@ -27,7 +28,7 @@
         <top>
             <HBox styleClass="topbar" spacing="16" alignment="CENTER_LEFT">
                 <HBox spacing="10" alignment="CENTER_LEFT">
-                    <StackPane styleClass="brand-badge"><Label text="N"/></StackPane>
+                    <ImageView fitWidth="44" fitHeight="44" preserveRatio="true" smooth="true" styleClass="brand-logo"><image><Image url="@../images/novera-logo.png"/></image></ImageView>
                     <VBox>
                         <Label text="Novera" styleClass="brand-name"/>
                         <Label fx:id="schoolLabel" styleClass="brand-sub"/>
