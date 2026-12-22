@@ -144,16 +144,18 @@ public class ParentController {
             subvention != null ? subvention.path("reduction_palier_cep").asDouble(0) : 0,
             subvention != null ? subvention.path("reduction_palier_bepc").asDouble(0) : 0);
 
-        double paye = totalPaye != null ? totalPaye : 0.0;
-        double fraisNormaux = fraisClasse != null ? fraisClasse : 0.0;
-        double fraisDus = ScolariteCalcul.fraisDus(fraisNormaux, pourcentage);
+        ScolariteCalcul.Solde solde = ScolariteCalcul.calculer(
+            fraisClasse != null ? fraisClasse : 0.0, pourcentage, totalPaye != null ? totalPaye : 0.0);
 
         Map<String, Object> scolarite = new LinkedHashMap<>();
-        scolarite.put("totalPaye", paye);
-        scolarite.put("fraisDeLaClasse", fraisNormaux);
-        scolarite.put("reductionPourcentage", pourcentage);
-        scolarite.put("fraisDus", fraisDus);
-        scolarite.put("resteAPayer", ScolariteCalcul.resteAPayer(fraisDus, paye));
+        scolarite.put("fraisDeLaClasse", solde.fraisNormaux());
+        scolarite.put("reductionPourcentage", solde.reductionPourcentage());
+        scolarite.put("reductionMontant", solde.reductionMontant());
+        scolarite.put("fraisDus", solde.fraisDus());
+        scolarite.put("totalPaye", solde.totalPaye());
+        scolarite.put("resteAPayer", solde.resteAPayer());
+        scolarite.put("tropPercu", solde.tropPercu());
+        scolarite.put("statut", solde.statut());
         reponse.put("scolarite", scolarite);
         return reponse;
     }

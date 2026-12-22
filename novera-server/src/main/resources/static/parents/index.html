@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novera — Espace parents</title>
 <style>
-  :root { --bg:#f4f6f8; --carte:#fff; --texte:#1e293b; --doux:#64748b; --bord:#e2e8f0; --accent:#2563eb; --erreur:#b91c1c; }
+  :root { --bg:#f4f6f8; --carte:#fff; --texte:#1e293b; --doux:#64748b; --bord:#e2e8f0; --accent:#2563eb; --erreur:#b91c1c; --ok:#15803d; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f172a; --carte:#1e293b; --texte:#f1f5f9; --doux:#94a3b8; --bord:#334155; --accent:#60a5fa; --erreur:#f87171; }
+    :root { --bg:#0f172a; --carte:#1e293b; --texte:#f1f5f9; --doux:#94a3b8; --bord:#334155; --accent:#60a5fa; --erreur:#f87171; --ok:#4ade80; }
   }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--texte); }
@@ -23,6 +23,15 @@
   table { width:100%; border-collapse: collapse; }
   th, td { text-align:left; padding:8px 4px; border-bottom:1px solid var(--bord); }
   .cache { display:none; }
+  .reste { margin: 10px 0 12px; padding: 14px; border-radius: 10px; background: var(--bg); text-align: center; }
+  .reste .titre { font-size: 1rem; }
+  .reste .montant { display:block; font-size: 1.9rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+  .reste.du .montant { color: var(--erreur); }
+  .reste.ok .montant { color: var(--ok); }
+  dl.detail { margin: 0; }
+  dl.detail div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--bord); }
+  dl.detail dt { color: var(--doux); }
+  dl.detail dd { margin:0; font-weight:600; text-align:right; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -54,7 +63,12 @@
     </div>
     <div class="carte">
       <strong>Scolarité</strong>
-      <div id="scolarite"></div>
+      <div id="reste" class="reste" role="status">
+        <span class="titre" id="reste-titre">Reste à payer</span>
+        <span class="montant" id="reste-montant"></span>
+      </div>
+      <dl class="detail" id="scolarite"></dl>
+      <div class="doux" id="scolarite-note"></div>
     </div>
     <button class="lien" id="btn-deconnexion" type="button">Se déconnecter</button>
   </section>
@@ -65,7 +79,48 @@
   let jeton = null;
   const $ = (id) => document.getElementById(id);
 
-  function formatFcfa(n) { return Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' FCFA'; }
+  // 25000 -> « 25 000 FCFA » (espace simple, lisible partout).
+  function formatFcfa(n) {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+  }
+
+  function ligneDetail(libelle, valeur) {
+    const div = document.createElement('div');
+    const dt = document.createElement('dt'); dt.textContent = libelle;
+    const dd = document.createElement('dd'); dd.textContent = valeur;
+    div.append(dt, dd);
+    return div;
+  }
+
+  function afficherScolarite(s) {
+    const detail = $('scolarite');
+    detail.replaceChildren();
+    $('scolarite-note').textContent = '';
+    if (!(s.fraisDeLaClasse > 0)) {
+      $('reste').className = 'reste';
+      $('reste-titre').textContent = 'Reste à payer';
+      $('reste-montant').textContent = '—';
+      $('scolarite-note').textContent = 'Les frais de la classe ne sont pas encore renseignés par l\'école.';
+      if (s.totalPaye > 0) detail.appendChild(ligneDetail('Déjà payé', formatFcfa(s.totalPaye)));
+      return;
+    }
+    const reste = s.resteAPayer > 0;
+    $('reste').className = 'reste ' + (reste ? 'du' : 'ok');
+    $('reste-titre').textContent = reste ? 'Reste à payer :' : 'Scolarité entièrement payée';
+    $('reste-montant').textContent = reste ? formatFcfa(s.resteAPayer) : '0 FCFA';
+
+    detail.appendChild(ligneDetail('Frais de la classe', formatFcfa(s.fraisDeLaClasse)));
+    if (s.reductionPourcentage > 0) {
+      detail.appendChild(ligneDetail('Subvention de l\'État (' + s.reductionPourcentage + ' %)', '- ' + formatFcfa(s.reductionMontant)));
+      detail.appendChild(ligneDetail('Frais à payer', formatFcfa(s.fraisDus)));
+    }
+    detail.appendChild(ligneDetail('Déjà payé', formatFcfa(s.totalPaye)));
+    if (s.tropPercu > 0) {
+      detail.appendChild(ligneDetail('Payé en plus', formatFcfa(s.tropPercu)));
+      $('scolarite-note').textContent = 'Vous avez payé plus que les frais. Renseignez-vous auprès de l\'école.';
+    }
+  }
 
   async function connecter() {
     $('erreur').textContent = '';
@@ -85,7 +140,7 @@
       $('motdepasse').value = '';
       await afficher();
     } catch (e) {
-      $('erreur').textContent = 'Serveur injoignable.';
+      $('erreur').textContent = 'Pas de connexion, réessayez.';
     }
   }
 
@@ -109,14 +164,7 @@
     });
     $('moyennes-vide').textContent = d.moyennes.length ? '' : 'Aucune moyenne publiée pour le moment.';
 
-    const s = d.scolarite;
-    let texte = 'Frais de scolarité : ' + formatFcfa(s.fraisDus)
-      + ' — Déjà payé : ' + formatFcfa(s.totalPaye)
-      + ' — Reste à payer : ' + formatFcfa(s.resteAPayer);
-    if (s.reductionPourcentage > 0) {
-      texte += ' (subvention de l\'État : −' + s.reductionPourcentage + ' %)';
-    }
-    $('scolarite').textContent = texte;
+    afficherScolarite(d.scolarite);
 
     $('connexion').classList.add('cache');
     $('contenu').classList.remove('cache');
